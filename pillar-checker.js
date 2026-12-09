@@ -30,8 +30,8 @@
   function change(){profile=read();bridge.dirty();render();}
   $('#pillar-preview-targets').addEventListener('click',()=>{
    try{const value=api.validateProfile(read());const rows=api.derive(value.birth,value.xun),root=$('#pillar-target-list');root.replaceChildren();
-    for(const id of api.reviewedIds.filter(id=>id!=='yinyang')){const targets=[...new Set(rows.filter(row=>row.id===id).map(row=>row.target))];if(targets.length)root.append(el('li',bridge.name(id)+'：'+targets.join('、')));}
-    $('#pillar-target-preview').hidden=false;$('#pillar-status').textContent='预览仅列出有输入依据的目标。应用会替换这些项目的目标；自定义、灾煞、十恶大败和未生成的项目保留。阴阳差错日保留单独的日柱判断，不在此生成。';
+    for(const id of api.reviewedIds.filter(id=>!['yinyang','shie'].includes(id))){const targets=[...new Set(rows.filter(row=>row.id===id).map(row=>row.target))];if(targets.length)root.append(el('li',bridge.name(id)+'：'+targets.join('、')));}
+    $('#pillar-target-preview').hidden=false;$('#pillar-status').textContent='预览仅列出有输入依据的目标。应用会替换这些项目的目标；自定义、阴阳差错、十恶大败和未生成的项目保留。阴阳差错和十恶大败只查日柱，不在此生成。';
    }catch(error){$('#pillar-status').textContent=error.message;}
   });
   $('#pillar-apply-targets').addEventListener('click',()=>{try{bridge.apply(api.derive(api.validateProfile(read()).birth,profile.xun));$('#pillar-status').textContent='目标已应用到编辑区；请 Save & calculate 保存。';}catch(error){$('#pillar-status').textContent=error.message;}});

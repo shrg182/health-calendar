@@ -45,10 +45,10 @@
     jiangxing:'子午酉卯', yima:'寅申亥巳', jinyu:'辰巳未申戌亥丑寅',
     'tianyi-medical':branches.join(''), yangren:'卯寅午巳酉申子亥',
     kongwang:'戌亥申酉午未辰巳寅卯子丑', taohua:'酉卯午子',
-    tianluodiwang:'戌亥辰巳', jiesha:'巳亥寅申'
+    tianluodiwang:'戌亥辰巳', jiesha:'巳亥寅申', zaisha:'午酉子卯'
   };
   function groupsFor(id) {
-    if (['tiande','tianyi','kongwang'].includes(id)) return [['', [...definedTargets[id]]]];
+    if (['tiande','tianyi','kongwang','zaisha'].includes(id)) return [['', [...definedTargets[id]]]];
     if (id === 'yinyang') return [['Stem-branch pairs',yinYangMismatch]];
     if (id === 'shie') return [['Stem-branch pairs',tenDefeats]];
     if (definedTargets[id]) {

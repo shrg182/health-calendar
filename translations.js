@@ -2177,3 +2177,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Keep Heavenly Mentor and Empty Void choices in definition pair order.': {zh:'天乙和空亡选项按定义中的配对顺序排列。',ja:'天乙と空亡の選択肢を定義の組み合わせ順に並べました。',ru:'Варианты Небесного наставника и Пустоты следуют порядку пар в определениях.',fr:'Les choix du Mentor céleste et du Vide suivent l’ordre des paires des définitions.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Add reviewed Disaster Sha and Ten Defeats natal rules.': {zh:'加入已审阅的灾煞和十恶大败原局查法。',ja:'確認済みの災煞と十悪大敗の命式ルールを追加しました。',ru:'Добавлены проверенные натальные правила Бедствия и Десяти поражений.',fr:'Ajout des règles natales validées du Sha du désastre et des Dix défaites.'}
+});
