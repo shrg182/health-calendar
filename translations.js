@@ -2129,3 +2129,8 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Reorder Shensha settings and place Peach Blossom under Sha.': {zh:'按指定顺序排列神煞设置，并将桃花归入煞。',ja:'神煞設定を指定順に並べ、桃花を煞に分類しました。',ru:'Настройки шэньша расположены в заданном порядке, Персиковый цвет перенесён в категорию ша.',fr:'Les réglages Shensha suivent l’ordre demandé et Fleur de pêcher rejoint la catégorie Sha.'},
  'Additional Shensha': {zh:'其他神煞',ja:'その他の神煞',ru:'Дополнительные шэньша',fr:'Autres Shensha'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Remove order numbers and show additional events at the end of Sha.': {zh:'移除顺序编号，并在煞组末尾显示附加事件。',ja:'番号を削除し、煞グループの末尾に追加項目を表示します。',ru:'Номера убраны, дополнительные события показаны в конце группы ша.',fr:'Les numéros sont retirés et les événements supplémentaires apparaissent à la fin du groupe Sha.'},
+ 'Additional events': {zh:'附加事件',ja:'追加項目',ru:'Дополнительные события',fr:'Événements supplémentaires'}
+});

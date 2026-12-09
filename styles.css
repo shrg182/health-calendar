@@ -445,5 +445,6 @@ html:not([lang^="zh"]) .pillar-value { font-size:20px }
 #settings-page { max-width:1120px; }
 #shensha-fields [data-setting=yangren] .shensha-chip:disabled { opacity:1; color:var(--ink); background:#f7f8f5; border-color:#c7d2c0; cursor:default; }
 
-.shensha-order { color:var(--muted); font-size:12px; font-weight:600; font-variant-numeric:tabular-nums; }
-.shensha-additional > summary { min-height:44px; padding:10px 0; cursor:pointer; }
+
+#shensha-fields .shensha-additional { margin-top:12px; padding-top:16px; border-top:1px solid #c7d2c0; }
+#shensha-fields .shensha-additional > h3 { margin:0 0 8px; font-size:15px; font-weight:650; }

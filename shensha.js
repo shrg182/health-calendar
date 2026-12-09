@@ -18,7 +18,6 @@
     ['custom1','①','custom','pillar'], ['custom2','②','custom','pillar'],
     ['custom3','③','custom','pillar']
   ];
-  const displayRanks={tiande:1,yuede:1,tianyi:2,lushen:3,wenchang:4,huagai:5,jiangxing:6,yima:7,jinyu:8,'tianyi-medical':9,yangren:10,kongwang:11,taohua:12,yinyang:13,tianluodiwang:14,jiesha:15};
   const additionalIds=new Set(['zaisha','shie']);
   // Explanatory localized labels; retain Chinese to distinguish traditional names.
   const itemNames = {
@@ -474,16 +473,17 @@
   }
   const pickers = new Map();
   for (const {kind,additional=false} of [{kind:'shen'},{kind:'sha'},{kind:'sha',additional:true},{kind:'custom'}]) {
-    const group = document.createElement('fieldset');group.dataset.shenshaGroup=additional?'additional':kind;
-    const legend = document.createElement('legend');
-    setText(legend,{shen:'神 · Shen',sha:'煞 · Sha',custom:'自定义 · Custom'}[kind]); group.append(legend);
+    const group = document.createElement(additional?'section':'fieldset');group.dataset.shenshaGroup=additional?'additional':kind;
+    const legend = document.createElement(additional?'h3':'legend');
+    if(additional){group.id='shensha-additional';group.className='shensha-additional';legend.id='shensha-additional-title';group.setAttribute('aria-labelledby',legend.id);setText(legend,'Additional events');}
+    else setText(legend,{shen:'神 · Shen',sha:'煞 · Sha',custom:'自定义 · Custom'}[kind]);
+    group.append(legend);
     for (const [id,label,itemKind] of items.filter(item => item[2] === kind && additionalIds.has(item[0])===additional)) {
       const row = document.createElement('div'); row.className = 'shensha-row';row.dataset.setting=id;
       const checkLabel = document.createElement('label');
       const check = document.createElement('input'); check.type = 'checkbox'; check.id = `shensha-${id}`;
       const nameLabel=document.createElement('span');nameLabel.textContent=t('Enable {name}',{name:label});
       check.checked = settings[id].enabled;checkLabel.append(check);
-      if(displayRanks[id]){const rank=document.createElement('span');rank.className='shensha-order';rank.textContent='#'+displayRanks[id];rank.setAttribute('aria-hidden','true');checkLabel.append(rank);row.dataset.order=displayRanks[id];}
       checkLabel.append(nameLabel);
       if (kind === 'custom') row.classList.toggle('important',check.checked);
       const picker = document.createElement('div'); picker.className = 'shensha-picker';
@@ -555,10 +555,8 @@
       }
       row.append(controls,picker); group.append(row);
     }
-    if(additional){
-      const details=document.createElement('details');details.id='shensha-additional';details.className='shensha-additional';details.open=[...additionalIds].some(id=>settings[id].enabled);
-      const summary=document.createElement('summary');setText(summary,'Additional Shensha');details.append(summary,group);$('#shensha-fields').append(details);
-    }else $('#shensha-fields').append(group);
+    if(additional)$('#shensha-fields > [data-shensha-group=sha]').append(group);
+    else $('#shensha-fields').append(group);
   }
   window.DaymarkFourPillars.mount({name:id=>items.find(item=>item[0]===id)?.[1]||id,dirty:markDirty,isDirty:()=>dirty,owner:()=>accountId,validate,snapshot:()=>JSON.parse(JSON.stringify(settings)),stage(value){settings=validate(value);applyWidgets();markDirty();},apply(rows){
     const grouped=new Map();for(const row of rows){if(!grouped.has(row.id))grouped.set(row.id,new Set());grouped.get(row.id).add(row.target);}
