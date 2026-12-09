@@ -482,7 +482,7 @@
       const row = document.createElement('div'); row.className = 'shensha-row';row.dataset.setting=id;
       const checkLabel = document.createElement('label');
       const check = document.createElement('input'); check.type = 'checkbox'; check.id = `shensha-${id}`;
-      const nameLabel=document.createElement('span');nameLabel.textContent=t('Enable {name}',{name:label});
+      const nameLabel=document.createElement('span');nameLabel.textContent=label;
       check.checked = settings[id].enabled;checkLabel.append(check);
       checkLabel.append(nameLabel);
       if (kind === 'custom') row.classList.toggle('important',check.checked);
@@ -603,7 +603,7 @@
   });
   window.addEventListener('daymark:language',()=>{
     for(const [id,label] of items) {
-      const picker=pickers.get(id);picker.nameLabel.textContent=t('Enable {name}',{name:label});
+      const picker=pickers.get(id);picker.nameLabel.textContent=label;
       picker.summary.setAttribute('aria-label',itemName(id,label) + ' · ' + t('Matching targets'));
       picker.updateEnabled();
     }

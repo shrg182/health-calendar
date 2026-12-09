@@ -2138,3 +2138,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Remove the explanatory sentence below Sheep Blade counts.': {zh:'移除羊刃计数下方的说明句。',ja:'羊刃の集計の下にある説明文を削除しました。',ru:'Убрано пояснение под счётчиками «Овечьего клинка».',fr:'La phrase explicative sous les comptes de la Lame du Mouton est retirée.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Show Shensha names without the Enable prefix.': {zh:'神煞列表仅显示名称，移除“启用”前缀。',ja:'神煞の名前から有効化の接頭辞を削除しました。',ru:'Названия шэньша отображаются без префикса включения.',fr:'Les noms Shensha apparaissent sans le préfixe d’activation.'}
+});
