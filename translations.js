@@ -2124,3 +2124,8 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
  '煞 · Sha': {zh:'煞 · Sha',ja:'煞 · Sha',ru:'煞 · Ша',fr:'煞 · Sha'},
  '自定义 · Custom': {zh:'自定义 · Custom',ja:'カスタム · Custom',ru:'自定义 · Пользовательские',fr:'自定义 · Personnalisé'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Reorder Shensha settings and place Peach Blossom under Sha.': {zh:'按指定顺序排列神煞设置，并将桃花归入煞。',ja:'神煞設定を指定順に並べ、桃花を煞に分類しました。',ru:'Настройки шэньша расположены в заданном порядке, Персиковый цвет перенесён в категорию ша.',fr:'Les réglages Shensha suivent l’ordre demandé et Fleur de pêcher rejoint la catégorie Sha.'},
+ 'Additional Shensha': {zh:'其他神煞',ja:'その他の神煞',ru:'Дополнительные шэньша',fr:'Autres Shensha'}
+});

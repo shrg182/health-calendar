@@ -7,19 +7,19 @@
   const pillars = Array.from({length:60}, (_, i) => stems[i % 10] + branches[i % 12]);
   const items = [
     ['tiande','天德','shen','stem'], ['yuede','月德','shen','stem'],
-    ['tianyi','天乙','shen','branch'], ['wenchang','文昌','shen','branch'],
-    ['lushen','禄神','shen','branch'], ['yima','驿马','shen','branch'],
-    ['huagai','华盖','shen','branch'], ['jiangxing','将星','shen','branch'],
+    ['tianyi','天乙','shen','branch'], ['lushen','禄神','shen','branch'],
+    ['wenchang','文昌','shen','branch'], ['huagai','华盖','shen','branch'],
+    ['jiangxing','将星','shen','branch'], ['yima','驿马','shen','branch'],
     ['jinyu','金舆','shen','branch'], ['tianyi-medical','天医','shen','branch'],
-    ['taohua','桃花','shen','branch'],
-    ['yangren','羊刃','sha','branch'], ['jiesha','劫煞','sha','branch'],
-    ['zaisha','灾煞','sha','branch'],
-    ['kongwang','空亡','sha','branch'],
-    ['shie','十恶大败','sha','pillar'], ['yinyang','阴阳差错','sha','pillar'],
-    ['tianluodiwang','天罗地网','sha','branch'],
+    ['yangren','羊刃','sha','branch'], ['kongwang','空亡','sha','branch'],
+    ['taohua','桃花','sha','branch'], ['yinyang','阴阳差错','sha','pillar'],
+    ['tianluodiwang','天罗地网','sha','branch'], ['jiesha','劫煞','sha','branch'],
+    ['zaisha','灾煞','sha','branch'], ['shie','十恶大败','sha','pillar'],
     ['custom1','①','custom','pillar'], ['custom2','②','custom','pillar'],
     ['custom3','③','custom','pillar']
   ];
+  const displayRanks={tiande:1,yuede:1,tianyi:2,lushen:3,wenchang:4,huagai:5,jiangxing:6,yima:7,jinyu:8,'tianyi-medical':9,yangren:10,kongwang:11,taohua:12,yinyang:13,tianluodiwang:14,jiesha:15};
+  const additionalIds=new Set(['zaisha','shie']);
   // Explanatory localized labels; retain Chinese to distinguish traditional names.
   const itemNames = {
     tiande:'Heavenly Virtue', yuede:'Moon Virtue', tianyi:'Heavenly Mentor',
@@ -473,16 +473,18 @@
     document.querySelectorAll(`[data-effect-for="${id}"]`).forEach(input=>input.checked=input.value===(rule.effect||''));
   }
   const pickers = new Map();
-  for (const kind of ['shen','sha','custom']) {
-    const group = document.createElement('fieldset');
+  for (const {kind,additional=false} of [{kind:'shen'},{kind:'sha'},{kind:'sha',additional:true},{kind:'custom'}]) {
+    const group = document.createElement('fieldset');group.dataset.shenshaGroup=additional?'additional':kind;
     const legend = document.createElement('legend');
     setText(legend,{shen:'神 · Shen',sha:'煞 · Sha',custom:'自定义 · Custom'}[kind]); group.append(legend);
-    for (const [id,label,itemKind] of items.filter(item => item[2] === kind)) {
+    for (const [id,label,itemKind] of items.filter(item => item[2] === kind && additionalIds.has(item[0])===additional)) {
       const row = document.createElement('div'); row.className = 'shensha-row';row.dataset.setting=id;
       const checkLabel = document.createElement('label');
       const check = document.createElement('input'); check.type = 'checkbox'; check.id = `shensha-${id}`;
       const nameLabel=document.createElement('span');nameLabel.textContent=t('Enable {name}',{name:label});
-      check.checked = settings[id].enabled; checkLabel.append(check,nameLabel);
+      check.checked = settings[id].enabled;checkLabel.append(check);
+      if(displayRanks[id]){const rank=document.createElement('span');rank.className='shensha-order';rank.textContent='#'+displayRanks[id];rank.setAttribute('aria-hidden','true');checkLabel.append(rank);row.dataset.order=displayRanks[id];}
+      checkLabel.append(nameLabel);
       if (kind === 'custom') row.classList.toggle('important',check.checked);
       const picker = document.createElement('div'); picker.className = 'shensha-picker';
       const selected = new Set(settings[id].targets);
@@ -553,7 +555,10 @@
       }
       row.append(controls,picker); group.append(row);
     }
-    $('#shensha-fields').append(group);
+    if(additional){
+      const details=document.createElement('details');details.id='shensha-additional';details.className='shensha-additional';details.open=[...additionalIds].some(id=>settings[id].enabled);
+      const summary=document.createElement('summary');setText(summary,'Additional Shensha');details.append(summary,group);$('#shensha-fields').append(details);
+    }else $('#shensha-fields').append(group);
   }
   window.DaymarkFourPillars.mount({name:id=>items.find(item=>item[0]===id)?.[1]||id,dirty:markDirty,isDirty:()=>dirty,owner:()=>accountId,validate,snapshot:()=>JSON.parse(JSON.stringify(settings)),stage(value){settings=validate(value);applyWidgets();markDirty();},apply(rows){
     const grouped=new Map();for(const row of rows){if(!grouped.has(row.id))grouped.set(row.id,new Set());grouped.get(row.id).add(row.target);}

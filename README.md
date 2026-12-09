@@ -270,3 +270,7 @@ With natal 日干庚 and no 酉 in a complete entered chart, 羊刃 is checked *
 ## Calendar182 settings row format
 
 Development 55 aligns the settings rows with Calendar182: **Enable 神煞**, the adjacent **命／运** choices, then selected target chips and **Choose targets (count)**. 神、煞、自定义 use separate bordered groups; empty rows show No targets selected. On narrower screens, target controls stack below the enable/quality controls. Calculated 羊刃 still shows its automatically checked quality and derived target in this layout; its target options are inspectable but read-only. Other items retain their manual target editing and custom-effect choices.
+
+## Reviewed settings order
+
+Development 56 uses the owner's requested main order. 神: #1 天德、月德; #2 天乙; #3 禄神; #4 文昌; #5 华盖; #6 将星; #7 驿马; #8 金舆; #9 天医. 煞: #10 羊刃; #11 空亡; #12 桃花; #13 阴阳差错; #14 天罗地网; #15 劫煞. 天德 and 月德 remain independent settings with the shared #1 rank. 桃花 now uses the Sha category, color, and repeat sign consistently. Existing 灾煞 and 十恶大败 selections remain available in a separate Additional Shensha section; custom slots remain separate. Reordering preserves setting IDs, target values, and saved 命／运 choices.
