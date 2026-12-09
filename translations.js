@@ -2142,3 +2142,8 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Show Shensha names without the Enable prefix.': {zh:'神煞列表仅显示名称，移除“启用”前缀。',ja:'神煞の名前から有効化の接頭辞を削除しました。',ru:'Названия шэньша отображаются без префикса включения.',fr:'Les noms Shensha apparaissent sans le préfixe d’activation.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Use Additional items for the extra Shensha entries.': {zh:'将额外神煞条目称为“附加项目”。',ja:'追加の神煞エントリーを「追加項目」と呼びます。',ru:'Дополнительные записи шэньша названы дополнительными пунктами.',fr:'Les entrées Shensha supplémentaires sont appelées éléments supplémentaires.'},
+ 'Additional items': {zh:'附加项目',ja:'追加項目',ru:'Дополнительные пункты',fr:'Éléments supplémentaires'}
+});

@@ -273,4 +273,4 @@ Development 55 aligns the settings rows with Calendar182: **Enable 神煞**, the
 
 ## Reviewed settings order
 
-The main order is 神: 天德、月德、天乙、禄神、文昌、华盖、将星、驿马、金舆、天医; 煞: 羊刃、空亡、桃花、阴阳差错、天罗地网、劫煞. Development 57 removes visible order numbers. 灾煞 and 十恶大败 are retained in an always-visible **Additional events** block at the end of the 煞 group, after 劫煞. Custom slots remain separate. Reordering preserves setting IDs, targets, and saved 命／运 choices. 桃花 retains the requested Sha category.
+The main order is 神: 天德、月德、天乙、禄神、文昌、华盖、将星、驿马、金舆、天医; 煞: 羊刃、空亡、桃花、阴阳差错、天罗地网、劫煞. Development 57 removes visible order numbers. 灾煞 and 十恶大败 are retained in an always-visible **Additional items** block at the end of the 煞 group, after 劫煞. Custom slots remain separate. Reordering preserves setting IDs, targets, and saved 命／运 choices. 桃花 retains the requested Sha category.

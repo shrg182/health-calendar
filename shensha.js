@@ -475,7 +475,7 @@
   for (const {kind,additional=false} of [{kind:'shen'},{kind:'sha'},{kind:'sha',additional:true},{kind:'custom'}]) {
     const group = document.createElement(additional?'section':'fieldset');group.dataset.shenshaGroup=additional?'additional':kind;
     const legend = document.createElement(additional?'h3':'legend');
-    if(additional){group.id='shensha-additional';group.className='shensha-additional';legend.id='shensha-additional-title';group.setAttribute('aria-labelledby',legend.id);setText(legend,'Additional events');}
+    if(additional){group.id='shensha-additional';group.className='shensha-additional';legend.id='shensha-additional-title';group.setAttribute('aria-labelledby',legend.id);setText(legend,'Additional items');}
     else setText(legend,{shen:'神 · Shen',sha:'煞 · Sha',custom:'自定义 · Custom'}[kind]);
     group.append(legend);
     for (const [id,label,itemKind] of items.filter(item => item[2] === kind && additionalIds.has(item[0])===additional)) {
