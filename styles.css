@@ -412,3 +412,7 @@ html:not([lang^="zh"]) .pillar-value { font-size:20px }
 .settings-card { min-width:0; }
 .shensha-manual-choices { min-width:0; }
 @media(min-width:601px) { .shensha-manual-choices { grid-column:1; }.shensha-row>.shensha-picker { grid-column:2; grid-row:1 / span 2; } }
+
+#archive-list { padding-left:1.2rem; overflow-wrap:anywhere; }
+#archive-list li { margin:.75rem 0; }
+#archive-list button { margin:.4rem 0; }

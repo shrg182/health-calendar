@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icons/calendar-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Daymark">
-  <link rel="stylesheet" href="styles.css?v=0.1.0-dev.50">
+  <link rel="stylesheet" href="styles.css?v=0.1.0-dev.51">
 </head>
 <body>
   <main class="shell">
@@ -92,6 +92,15 @@
         <p>Cloud</p><pre id="conflict-cloud"></pre>
         <div class="note-actions"><button class="today-btn" id="keep-local">Keep this device's version</button><button class="today-btn" id="keep-cloud">Use cloud version</button></div>
       </div>
+        <section id="archive-backups" class="backup-panel" aria-labelledby="archive-title">
+          <h3 id="archive-title">Calendar182 backup archives</h3>
+          <p>Calendar182 with SQLite Cloud is the primary app. Keep complete portable exports here as independent backup copies. Full archives retain notes, deleted records, history, Shensha settings, and source labels without changing the primary calendar.</p>
+          <p>Archive copies stay in this browser’s local storage. They do not use Supabase or sync between devices. Keep an additional downloaded copy. Existing archives are retained.</p>
+          <label class="today-btn file-label">Choose full Calendar182 archive<input id="archive-file" type="file" accept="application/json,.json"></label>
+          <div id="archive-preview" hidden><p id="archive-summary"></p><button type="button" class="today-btn" id="archive-save">Save full backup copy</button><button type="button" class="today-btn" id="archive-cancel">Cancel archive import</button></div>
+          <p id="archive-status" role="status"></p><ul id="archive-list"></ul>
+          <p>Download a full archive here, then import it in Calendar182 to recover complete data. The normal note import below only creates a readable copy of current notes.</p>
+        </section>
         <section class="backup-panel" aria-label="Note backups">
       <details><summary>Notes &amp; backups</summary>
         <p>Local notes stay in this browser. Signed-in notes also sync to your account when connected. Export backups regularly. To move existing local notes into an account, export them before signing in, then import the backup while signed in.</p>
@@ -303,19 +312,20 @@
       <div id="shensha-period-results"></div>
     </section>
   </main>
-  <script src="release.js?v=0.1.0-dev.50" defer></script>
-  <script src="translations.js?v=0.1.0-dev.50" defer></script>
-  <script src="four-pillars.js?v=0.1.0-dev.50" defer></script>
-  <script src="demo-workspaces.js?v=0.1.0-dev.50" defer></script>
-  <script src="i18n.js?v=0.1.0-dev.50" defer></script>
-  <script src="sync-config.js?v=0.1.0-dev.50" defer></script>
-  <script src="sync.js?v=0.1.0-dev.50" defer></script>
-  <script src="pillar-checker.js?v=0.1.0-dev.50" defer></script>
-  <script src="shensha.js?v=0.1.0-dev.50" defer></script>
-  <script src="migration.js?v=0.1.0-dev.50" defer></script>
-  <script src="notes.js?v=0.1.0-dev.50" defer></script>
-  <script src="app.js?v=0.1.0-dev.50" defer></script>
-  <script src="install.js?v=0.1.0-dev.50" defer></script>
-  <script src="updates.js?v=0.1.0-dev.50" defer></script>
+  <script src="release.js?v=0.1.0-dev.51" defer></script>
+  <script src="translations.js?v=0.1.0-dev.51" defer></script>
+  <script src="four-pillars.js?v=0.1.0-dev.51" defer></script>
+  <script src="demo-workspaces.js?v=0.1.0-dev.51" defer></script>
+  <script src="i18n.js?v=0.1.0-dev.51" defer></script>
+  <script src="sync-config.js?v=0.1.0-dev.51" defer></script>
+  <script src="sync.js?v=0.1.0-dev.51" defer></script>
+  <script src="pillar-checker.js?v=0.1.0-dev.51" defer></script>
+  <script src="shensha.js?v=0.1.0-dev.51" defer></script>
+  <script src="migration.js?v=0.1.0-dev.51" defer></script>
+  <script src="backup-archives.js?v=0.1.0-dev.51" defer></script>
+  <script src="notes.js?v=0.1.0-dev.51" defer></script>
+  <script src="app.js?v=0.1.0-dev.51" defer></script>
+  <script src="install.js?v=0.1.0-dev.51" defer></script>
+  <script src="updates.js?v=0.1.0-dev.51" defer></script>
 </body>
 </html>
