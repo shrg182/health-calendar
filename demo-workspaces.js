@@ -30,10 +30,11 @@
  const root=document.querySelector('#demo-accounts-body');
  for(const profile of profiles){const tr=document.createElement('tr');
   for(const value of [profile.name,...api.birthScopes.map(scope=>profile.birth[scope]||'未知'),profile.xun+'旬']){const td=document.createElement('td');td.textContent=value;tr.append(td);}
-  const td=document.createElement('td'),link=document.createElement('a');link.href=`?demo=${profile.id}#calendar`;link.textContent='Open calendar';link.setAttribute('aria-label','Open '+profile.name+' calendar');td.append(link);tr.append(td);root.append(tr);
+  const td=document.createElement('td'),link=document.createElement('a');link.href=`?demo=${profile.id}#calendar`;link.target='_blank';link.rel='noopener noreferrer';link.title='Opens in a new tab';link.textContent='Open calendar';link.setAttribute('aria-label','Open '+profile.name+' calendar');td.append(link);tr.append(td);root.append(tr);
  }
  document.addEventListener('click',event=>{
   const link=event.target.closest('#demo-accounts-body a,.demo-banner a');if(!link)return;
+  if(link.target==='_blank')return;
   if(window.DaymarkNotes?.canReload&&!window.DaymarkNotes.canReload()){event.preventDefault();document.querySelector('#demo-status').textContent='Save your drafts and finish synchronization before switching demo accounts.';if(current)alert('Save your drafts and finish synchronization before switching demo accounts.');}
  });
 })();
