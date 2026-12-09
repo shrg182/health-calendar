@@ -494,11 +494,6 @@
       summary.setAttribute('aria-label',itemName(id,label) + ' · ' + t('Matching targets'));
       details.append(summary);
       const panel = document.createElement('div'); panel.className = 'shensha-options';
-      const searchLabel = document.createElement('label');
-      searchLabel.htmlFor = `shensha-search-${id}`; setText(searchLabel,'Search targets');
-      const search = document.createElement('input'); search.type = 'search'; search.id = searchLabel.htmlFor;
-      search.autocomplete = 'off'; search.spellcheck = false;
-      panel.append(searchLabel,search);
       const optionChecks = new Map();
       function updateChips() {
         chips.replaceChildren();
@@ -526,13 +521,7 @@
         }
         section.append(options);panel.append(section);
       }
-      search.addEventListener('input',()=>{
-        const query=search.value.trim();
-        panel.querySelectorAll('[data-value]').forEach(option=>{option.hidden=!option.dataset.value.includes(query);});
-        panel.querySelectorAll('fieldset').forEach(section=>{section.hidden=![...section.querySelectorAll('[data-value]')].some(option=>!option.hidden);});
-      });
       function updateEnabled() {
-        search.disabled=!check.checked;
         summary.setAttribute('aria-disabled',String(!check.checked));
         if(!check.checked)details.open=false;
         optionChecks.forEach(option=>{option.disabled=!check.checked||(id==='yangren'&&calculatedYangren());});

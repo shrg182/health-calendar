@@ -265,7 +265,6 @@ html:not([lang^="zh"]) .pillar-value { font-size:20px }
 .shensha-picker summary { min-height:44px; padding:10px; border:1px solid #bac9bf; border-radius:6px; cursor:pointer }
 .shensha-picker summary[aria-disabled=true] { opacity:.5; cursor:default }
 .shensha-options { padding:10px; border:1px solid var(--line); border-radius:6px; max-height:350px; overflow:auto; margin-top:6px }
-.shensha-options input[type=search] { width:100%; min-height:44px; font:inherit; font-size:16px; padding:8px; border:1px solid #bac9bf; border-radius:6px }
 .shensha-option-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(72px,1fr)); gap:4px }
 .shensha-option-grid label { display:flex; align-items:center; gap:6px; min-height:44px; cursor:pointer }
 .shensha-chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px }

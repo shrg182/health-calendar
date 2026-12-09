@@ -161,7 +161,7 @@ Signed-in users can change their password in **Settings → Account → Change p
 
 ## Manual Shensha matching (starter)
 
-Open **Settings → Shensha matching** (`#settings-shensha`). Check any of the 18 named items, open **Choose targets**, and select one or more values from the searchable 天干、地支、干支组合 groups. Remove selections with their chip’s × button. For example, enable 十恶大败 with targets `庚辰、戊戌`. Choose **Save & calculate**, then open any date. Matches calculate dynamically against year, month, day, and hour pillars according to section 18 of the calculation document.
+Open **Settings → Shensha matching** (`#settings-shensha`). Check any of the 18 named items, open **Choose targets**, and select one or more values from the 天干、地支、干支组合 groups. Remove selections with their chip’s × button. For example, enable 十恶大败 with targets `庚辰、戊戌`. Choose **Save & calculate**, then open any date. Matches calculate dynamically against year, month, day, and hour pillars according to section 18 of the calculation document.
 
 天德/月德 offer individual stems and branches. 天乙、禄神、文昌、驿马、华盖、将星、金舆、天医、桃花、羊刃、空亡、劫煞 offer branches only. 十恶大败 offers only 甲辰、乙巳、丙申、丁亥、戊戌、己丑、庚辰、辛巳、壬申、癸亥. 阴阳差错 offers only 丙子、丁丑、戊寅、辛卯、壬辰、癸巳、丙午、丁未、戊申、辛酉、壬戌、癸亥, in the 煞 group. 天罗地网 offers only 戌、亥、辰、巳, in the 煞 group; any selected branch matching the date’s 日支 triggers the item. 灾煞 and the custom slots retain all three target groups. 元辰 and 魁罡 have been removed from the checklist and matching. On upgrade, unsupported saved targets are excluded, an item with no remaining targets is disabled, and a review notice is shown; other settings are preserved.
 

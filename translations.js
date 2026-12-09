@@ -2147,3 +2147,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Use Additional items for the extra Shensha entries.': {zh:'将额外神煞条目称为“附加项目”。',ja:'追加の神煞エントリーを「追加項目」と呼びます。',ru:'Дополнительные записи шэньша названы дополнительными пунктами.',fr:'Les entrées Shensha supplémentaires sont appelées éléments supplémentaires.'},
  'Additional items': {zh:'附加项目',ja:'追加項目',ru:'Дополнительные пункты',fr:'Éléments supplémentaires'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Remove Search targets inputs from Shensha selection.': {zh:'移除神煞选择区的“搜索目标”输入框。',ja:'神煞の選択から対象検索の入力欄を削除しました。',ru:'Поля поиска целей удалены из выбора шэньша.',fr:'Les champs de recherche de cibles sont retirés de la sélection Shensha.'}
+});
