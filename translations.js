@@ -2173,3 +2173,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Show Heavenly Virtue choices in definition order without categories.': {zh:'天德选项按定义顺序显示，不分天干地支。',ja:'天徳の選択肢を分類せず定義順に表示します。',ru:'Варианты Небесной добродетели следуют порядку определения без категорий.',fr:'Les choix de la Vertu céleste suivent l’ordre de la définition sans catégories.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Keep Heavenly Mentor and Empty Void choices in definition pair order.': {zh:'天乙和空亡选项按定义中的配对顺序排列。',ja:'天乙と空亡の選択肢を定義の組み合わせ順に並べました。',ru:'Варианты Небесного наставника и Пустоты следуют порядку пар в определениях.',fr:'Les choix du Mentor céleste et du Vide suivent l’ordre des paires des définitions.'}
+});
