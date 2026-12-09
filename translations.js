@@ -2114,3 +2114,13 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
  '运: the day-stem relationship is present, with no natal target match; temporal encounters can activate it.': {zh:'运：日干查法适用，但原局没有目标地支；时流遇到目标时可产生临时匹配。',ja:'運：日干の関係は成立しますが、命式に対象支はありません。時流で対象支に遭遇すると一時的な一致になります。',ru:'运: связь со стволом дня существует, но целевой натальной ветви нет; временные встречи могут её активировать.',fr:'运 : la relation du tronc du jour existe, sans branche cible natale ; une rencontre temporelle peut l’activer.'},
  'Natal information is incomplete; 命 or 运 cannot yet be selected conclusively.': {zh:'原局信息不完整，暂不能确定勾选命或运。',ja:'命式情報が不完全なため、命または運を確定できません。',ru:'Натальные данные неполны; пока нельзя однозначно выбрать 命 или 运.',fr:'Les données natales sont incomplètes ; 命 ou 运 ne peut pas encore être sélectionné avec certitude.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Match demo Shensha settings to the Calendar182 row format.': {zh:'示例账号的神煞设置采用 Calendar182 的行布局。',ja:'デモの神煞設定を Calendar182 と同じ行形式にしました。',ru:'Настройки шэньша демопрофилей оформлены как строки Calendar182.',fr:'Les réglages Shensha des profils de démonstration suivent la disposition de Calendar182.'},
+ 'Enable {name}': {zh:'启用 {name}',ja:'{name} を有効化',ru:'Включить {name}',fr:'Activer {name}'},
+ 'Choose targets ({count})': {zh:'选择目标（{count}）',ja:'対象を選択（{count}）',ru:'Выбрать цели ({count})',fr:'Choisir les cibles ({count})'},
+ 'No targets selected': {zh:'尚未选择目标',ja:'対象が選択されていません',ru:'Цели не выбраны',fr:'Aucune cible sélectionnée'},
+ '神 · Shen': {zh:'神 · Shen',ja:'神 · Shen',ru:'神 · Шэнь',fr:'神 · Shen'},
+ '煞 · Sha': {zh:'煞 · Sha',ja:'煞 · Sha',ru:'煞 · Ша',fr:'煞 · Sha'},
+ '自定义 · Custom': {zh:'自定义 · Custom',ja:'カスタム · Custom',ru:'自定义 · Пользовательские',fr:'自定义 · Personnalisé'}
+});

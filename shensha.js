@@ -460,8 +460,11 @@
       input.checked=input.value===(calculated?result.classification:settings.yangren.origin);
       input.title=calculated?t('Calculated from the saved natal pillars.'):'';
     });
-    row.querySelector('.shensha-picker').hidden=calculated;
-    let note=row.querySelector('.yangren-rule-note');if(!note){note=document.createElement('p');note.className='yangren-rule-note';row.append(note);}
+    row.querySelector('.shensha-picker').hidden=false;
+    const picker=pickers.get('yangren');
+    if(calculated&&result.target){picker.selected.clear();picker.selected.add(result.target);picker.options.forEach((option,value)=>option.checked=value===result.target);}
+    picker.updateEnabled();
+    let note=row.querySelector('.yangren-rule-note');if(!note){note=document.createElement('p');note.className='yangren-rule-note';row.querySelector('.shensha-picker').append(note);}
     note.hidden=!calculated;note.textContent=result?.status==='evaluated'?`${t('Natal day stem')} ${result.source} → ${result.target} · ${t('Natal count')} ${result.natal}${result.natalMissing.length?' · '+t('incomplete'):''} · ${t('Temporal counts appear in the calendar.')}`:t('Sheep Blade: enter the natal day stem to calculate.');
     if(calculated){const explanation=result.classification==='ming'?'命: a natal match is present.':result.classification==='yun'?'运: the day-stem relationship is present, with no natal target match; temporal encounters can activate it.':'Natal information is incomplete; 命 or 运 cannot yet be selected conclusively.';note.append(document.createTextNode(' '+t(explanation)));}
   }
@@ -473,12 +476,12 @@
   for (const kind of ['shen','sha','custom']) {
     const group = document.createElement('fieldset');
     const legend = document.createElement('legend');
-    setText(legend,names[kind]); group.append(legend);
+    setText(legend,{shen:'神 · Shen',sha:'煞 · Sha',custom:'自定义 · Custom'}[kind]); group.append(legend);
     for (const [id,label,itemKind] of items.filter(item => item[2] === kind)) {
-      const row = document.createElement('div'); row.className = 'shensha-row';
+      const row = document.createElement('div'); row.className = 'shensha-row';row.dataset.setting=id;
       const checkLabel = document.createElement('label');
       const check = document.createElement('input'); check.type = 'checkbox'; check.id = `shensha-${id}`;
-      const nameLabel=document.createElement('span');nameLabel.textContent=itemName(id,label);
+      const nameLabel=document.createElement('span');nameLabel.textContent=t('Enable {name}',{name:label});
       check.checked = settings[id].enabled; checkLabel.append(check,nameLabel);
       if (kind === 'custom') row.classList.toggle('important',check.checked);
       const picker = document.createElement('div'); picker.className = 'shensha-picker';
@@ -497,11 +500,14 @@
       const optionChecks = new Map();
       function updateChips() {
         chips.replaceChildren();
+        setText(summary,'Choose targets ({count})',{count:selected.size});
+        if(!selected.size){const empty=document.createElement('span');empty.className='shensha-no-targets';setText(empty,'No targets selected');chips.append(empty);}
         for (const value of selected) {
           const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'shensha-chip';
-          chip.textContent = value + ' ×'; chip.disabled = !check.checked;
+          chip.textContent = value + ' ×'; chip.disabled = !check.checked || (id==='yangren'&&calculatedYangren());
+          if(id==='yangren'&&calculatedYangren())chip.title=t('Calculated from the saved natal pillars.');
           chip.setAttribute('aria-label',t('Remove {value}',{value}));
-          chip.addEventListener('click',()=>{selected.delete(value);optionChecks.get(value).checked=false;markDirty();updateChips();summary.focus();});
+          chip.addEventListener('click',()=>{if(id==='yangren'&&calculatedYangren())return;selected.delete(value);optionChecks.get(value).checked=false;markDirty();updateChips();summary.focus();});
           chips.append(chip);
         }
       }
@@ -527,7 +533,7 @@
         search.disabled=!check.checked;
         summary.setAttribute('aria-disabled',String(!check.checked));
         if(!check.checked)details.open=false;
-        optionChecks.forEach(option=>{option.disabled=!check.checked;});
+        optionChecks.forEach(option=>{option.disabled=!check.checked||(id==='yangren'&&calculatedYangren());});
         if(kind==='custom')row.classList.toggle('important',check.checked);
         updateChips();
       }
@@ -536,10 +542,16 @@
       details.append(panel);picker.append(chips,details);updateEnabled();
       check.addEventListener('change',()=>{markDirty();updateEnabled();});
       pickers.set(id,{selected,summary,options:optionChecks,updateEnabled,nameLabel});
-      const choices=document.createElement('div');choices.className='shensha-manual-choices';
+      const controls=document.createElement('div');controls.className='shensha-row-controls';
+      const choices=document.createElement('div');choices.className='shensha-manual-choices shensha-choice-pair';choices.setAttribute('role','group');choices.setAttribute('aria-label',label+' 命 / 运');
       for(const origin of ['ming','yun']){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=origin;input.dataset.originFor=id;input.setAttribute('aria-label',id+' '+origin);input.checked=settings[id].origin===origin;label.append(input,origin==='ming'?'命':'运');choices.append(label);input.addEventListener('change',()=>{if(input.checked)choices.querySelectorAll('[data-origin-for]').forEach(other=>{if(other!==input)other.checked=false;});markDirty();});}
-      if(kind==='custom')for(const effect of ['positive','negative','neutral']){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=effect;input.dataset.effectFor=id;input.setAttribute('aria-label',id+' '+effect);input.checked=settings[id].effect===effect;label.append(input,effect);choices.append(label);input.addEventListener('change',()=>{if(input.checked)choices.querySelectorAll('[data-effect-for]').forEach(other=>{if(other!==input)other.checked=false;});markDirty();});}
-      row.append(checkLabel,choices,picker); group.append(row);
+      controls.append(checkLabel,choices);
+      if(kind==='custom'){
+        const effects=document.createElement('div');effects.className='shensha-custom-choices';effects.setAttribute('role','group');effects.setAttribute('aria-label',label+' Positive / Negative / Neutral');
+        for(const effect of ['positive','negative','neutral']){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=effect;input.dataset.effectFor=id;input.setAttribute('aria-label',id+' '+effect);input.checked=settings[id].effect===effect;label.append(input,effect);effects.append(label);input.addEventListener('change',()=>{if(input.checked)effects.querySelectorAll('[data-effect-for]').forEach(other=>{if(other!==input)other.checked=false;});markDirty();});}
+        controls.append(effects);
+      }
+      row.append(controls,picker); group.append(row);
     }
     $('#shensha-fields').append(group);
   }
@@ -588,7 +600,7 @@
   });
   window.addEventListener('daymark:language',()=>{
     for(const [id,label] of items) {
-      const picker=pickers.get(id);picker.nameLabel.textContent=itemName(id,label);
+      const picker=pickers.get(id);picker.nameLabel.textContent=t('Enable {name}',{name:label});
       picker.summary.setAttribute('aria-label',itemName(id,label) + ' · ' + t('Matching targets'));
       picker.updateEnabled();
     }
