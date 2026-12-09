@@ -510,7 +510,11 @@
       }
       for (const [title,values] of groupsFor(id)) {
         const section = document.createElement('fieldset');
-        const heading = document.createElement('legend');setText(heading,title);section.append(heading);
+        if (title === 'Heavenly Stems' || title === 'Earthly Branches') {
+          section.setAttribute('aria-label',t(title));
+        } else {
+          const heading = document.createElement('legend');setText(heading,title);section.append(heading);
+        }
         const options = document.createElement('div'); options.className = 'shensha-option-grid';
         for (const value of values) {
           const optionLabel = document.createElement('label');optionLabel.dataset.value = value;

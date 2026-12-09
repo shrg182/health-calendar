@@ -2157,3 +2157,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Choose items ({count})': {zh:'选择项目（{count}）',ja:'項目を選択（{count}）',ru:'Выбрать элементы ({count})',fr:'Choisir les éléments ({count})'},
  'Rename Choose targets to Choose items in Shensha selection.': {zh:'将神煞选择区的“选择目标”改为“选择项目”。',ja:'神煞の選択で「対象を選択」を「項目を選択」に変更しました。',ru:'В выборе шэньша заголовок изменён на «Выбрать элементы».',fr:'Le titre de la sélection Shensha devient «Choisir les éléments».'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Remove stem and branch subtitles from Shensha item choices.': {zh:'移除神煞项目选择中的天干和地支副标题。',ja:'神煞の項目選択から天干と地支の小見出しを削除しました。',ru:'Подзаголовки небесных стволов и земных ветвей убраны из выбора элементов шэньша.',fr:'Les sous-titres des troncs célestes et des branches terrestres sont retirés du choix des éléments Shensha.'}
+});
