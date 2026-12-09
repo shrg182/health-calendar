@@ -22,7 +22,7 @@ const assert = require('node:assert/strict');
   await page.locator('#calendar-page').waitFor({state:'visible'});
   assert.equal(await page.locator('.has-note').count(),1);
   await openSettings(page);
-  await page.locator('summary').click();
+  await page.locator('.backup-panel > details > summary').click();
   const download = page.waitForEvent('download'); await page.locator('#export-notes').click();
   const file=await download; const backup=JSON.parse(require('node:fs').readFileSync(await file.path(),'utf8'));
   assert.equal(backup.notes.length,1);

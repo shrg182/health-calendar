@@ -1,0 +1,63 @@
+// Reviewed Calendar182 four-pillar rules. See docs/four-pillar-shensha.md.
+(()=>{
+const stems=[...'甲乙丙丁戊己庚辛壬癸'],branches=[...'子丑寅卯辰巳午未申酉戌亥'],birthScopes=['year','month','day','hour'];
+const targetsFor=()=>['丙子','丁丑','戊寅','辛卯','壬辰','癸巳','丙午','丁未','戊申','辛酉','壬戌','癸亥'];
+const xunNames=['甲子','甲戌','甲申','甲午','甲辰','甲寅']
+const reviewedIds =['tiande','yuede','tianyi','lushen','wenchang','huagai','jiangxing','yima','jinyu','tianyi-medical','yangren','kongwang','taohua','yinyang','tianluodiwang','jiesha']
+const stemTables ={
+ tianyi:['丑未','子申','亥酉','亥酉','丑未','子申','寅午','寅午','卯巳','卯巳'],
+ lushen:[...'寅卯巳午巳午申酉亥子'],wenchang:[...'巳午申酉申酉亥子寅卯'],
+ jinyu:[...'辰巳未申未申戌亥丑寅'],yangren:[...'卯寅午巳午巳酉申子亥'],
+}
+// Groups correspond to 申子辰, 寅午戌, 巳酉丑, 亥卯未.
+const branchTables ={huagai:[...'辰戌丑未'],jiangxing:[...'子午酉卯'],yima:[...'寅申亥巳'],taohua:[...'酉卯午子'],jiesha:[...'巳亥寅申']}
+function fourPillarMatches(birth ,xun='',collect) {
+ const result =[]
+ function add(id ,source ,targets ,other=false){
+ if(collect)for(const target of targets)collect.push({id,source,target});
+ for(const target of targets)for(const scope of birthScopes){
+ if(other&&scope===source)continue
+ const pillar=birth[scope]
+ if(pillar&&pillar[stems.includes(target)?0:1]===target)result.push({id,source,target,scope})
+ }
+ }
+ for(const [key,table] of Object.entries(stemTables)){
+ const id=key
+ for(const source of (id==='tianyi'||id==='wenchang'?['year','day']:['day']) ){
+ const index=stems.indexOf(birth[source][0]);if(index>=0)add(id,source,table[index])
+ }
+ }
+ const month=branches.indexOf(birth.month[1])
+ if(month>=0){
+ add('tiande','month',[...'巳庚丁申壬辛亥甲癸寅丙乙'][month])
+ const group=['申子辰','寅午戌','巳酉丑','亥卯未'].findIndex(g=>g.includes(branches[month]))
+ add('yuede','month',[...'壬丙庚甲'][group])
+ add('tianyi-medical','month',branches[(month+11)%12])
+ }
+ for(const source of ['year','day'] ){
+ const branch=birth[source][1]
+ if(!branch)continue
+ const group=['申子辰','寅午戌','巳酉丑','亥卯未'].findIndex(g=>g.includes(branch))
+ if(group>=0)for(const [id,table] of Object.entries(branchTables))add(id ,source,table[group],true)
+ const target ={辰:'巳',巳:'辰',戌:'亥',亥:'戌'}
+ if(target[branch])add('tianluodiwang',source,target[branch],true)
+ }
+ const index=xunNames.findIndex(name=>name===xun)
+ if(index>=0)add('kongwang','xun',['戌亥','申酉','午未','辰巳','寅卯','子丑'][index])
+ if(targetsFor('yinyang').includes(birth.day))result.push({id:'yinyang',source:'day',target:birth.day,scope:'day'})
+ return result
+}
+window.DaymarkFourPillars={stems,branches,birthScopes,xunNames,reviewedIds,matches:fourPillarMatches,derive(birth,xun){const rows=[];fourPillarMatches(birth,xun,rows);return rows;}};
+})();
+(() => {
+ const api=window.DaymarkFourPillars;
+ api.validateProfile = raw => {
+ if(raw===undefined)return undefined;
+ if(!raw || typeof raw!=='object' || !raw.birth || typeof raw.birth!=='object')throw Error('Invalid four-pillar input.');
+ const birth={};
+ for(const scope of api.birthScopes){const value=raw.birth[scope];if(typeof value!=='string'||(value!==''&&(value.length!==2||!api.stems.includes(value[0])||!api.branches.includes(value[1]))))throw Error('Choose both a stem and a branch for each entered pillar, or leave both blank.');birth[scope]=value;}
+ if(typeof raw.xun!=='string'||(raw.xun!==''&&!api.xunNames.includes(raw.xun)))throw Error('Choose a valid 旬.');
+ return {birth,xun:raw.xun};
+ };
+ api.blank=()=>({birth:{year:'',month:'',day:'',hour:''},xun:''});
+})();

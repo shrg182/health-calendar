@@ -7,12 +7,12 @@
   const summary = $('#date-summary');
   let todayDate = new Date();
   let period = 'month';
-  try { const saved = localStorage.getItem('daymark.calendarPeriod'); if (['year','month','week','days'].includes(saved)) period = saved; } catch {}
+  try { const saved = localStorage.getItem(window.DaymarkDemo.key('daymark.calendarPeriod')); if (['year','month','week','days'].includes(saved)) period = saved; } catch {}
   let selectedCalendarDate = new Date(todayDate);
   let shown = new Date(todayDate);
   const MIN_YEAR = 1901;
   const MAX_YEAR = 2100;
-  const VIEW_KEY = 'daymark.calendarView';
+  const VIEW_KEY = window.DaymarkDemo.key('daymark.calendarView');
   const validViews = ['gregorian', 'lunar', 'combined'];
   let view = 'combined';
   try {
@@ -303,7 +303,7 @@
   setInterval(renderLogo,60000);
   function renderPage(focusDetails = true) {
     renderLogo();
-    const settings = location.hash.match(/^#settings(?:-(account|sync|display|time|shensha|app))?$/);
+    const settings = location.hash.match(/^#settings(?:-(account|sync|display|time|shensha|demos|app))?$/);
     $('#settings-page').hidden = !settings;
     $('#open-settings').setAttribute('aria-expanded', String(Boolean(settings)));
     const match = location.hash.match(/^#day=(\d{4}-\d{2}-\d{2})$/);
@@ -379,7 +379,7 @@
     if (value === 'week' && period !== 'week') shown=new Date();
     if (value === 'days') { shown=new Date(); timelineOffset=0; }
     period=value;
-    try {localStorage.setItem('daymark.calendarPeriod',period);} catch {}
+    try {localStorage.setItem(window.DaymarkDemo.key('daymark.calendarPeriod'),period);} catch {}
     render();
   }
   document.querySelectorAll('.period-btn').forEach(button=>button.addEventListener('click',()=>setPeriod(button.dataset.period)));

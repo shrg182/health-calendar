@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="icons/calendar-192.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Daymark">
-  <link rel="stylesheet" href="styles.css?v=0.1.0-dev.49">
+  <link rel="stylesheet" href="styles.css?v=0.1.0-dev.50">
 </head>
 <body>
   <main class="shell">
@@ -139,10 +139,25 @@
       <p>Signed-in selections sync to your account. Local selections stay in this browser. Kongwang reduces the strength of other Shensha on that date; only Kongwang is shown in grey.</p>
       <button class="today-btn" id="shensha-use-local" type="button" hidden>Use local selections</button>
       <form id="shensha-form">
+        <fieldset id="pillar-checker"><legend>四柱神煞 · Four-pillar check</legend>
+          <p>Enter the stems and branches yourself. The checker uses your input as entered. Leave both hour fields blank when the hour pillar is unknown. Select 旬 independently for Kongwang.</p>
+          <div id="pillar-inputs"></div>
+          <label for="pillar-xun">空亡用旬</label><select id="pillar-xun"><option value="">未输入</option></select>
+          <details><summary>Original-chart matches · 原局命中</summary><div id="pillar-results"></div></details>
+          <button type="button" id="pillar-preview-targets" class="today-btn">Preview calendar targets</button>
+          <div id="pillar-target-preview" hidden><ul id="pillar-target-list"></ul><p>Generated stem/branch targets can match the calendar’s year, month, and day pillars; hour amplification follows existing calendar conventions. Original-chart hits are listed separately. Strength remains manually chosen.</p><button type="button" id="pillar-apply-targets" class="today-btn">Apply preview to editor</button></div>
+          <div class="note-actions"><button type="button" id="pillar-export" class="today-btn">Export Shensha settings</button><label class="today-btn file-label">Import Shensha settings<input id="pillar-import" type="file" accept="application/json,.json"></label></div>
+          <div id="pillar-import-preview" hidden><div id="pillar-import-summary"></div><button type="button" id="pillar-import-confirm" class="today-btn">Stage imported settings</button><button type="button" id="pillar-import-cancel" class="today-btn">Cancel settings import</button></div>
+          <p id="pillar-status" role="status"></p>
+        </fieldset>
         <div id="shensha-fields"></div>
         <button class="today-btn" type="submit">Save &amp; calculate</button>
         <p id="shensha-status" role="status"></p>
       </form>
+    </section>
+    <section id="settings-demos" class="settings-card" tabindex="-1" aria-labelledby="demo-title"><h2 id="demo-title">Demo accounts · 示例账号</h2>
+      <p>Twelve reproducible random examples. Demo 01–04 contain only year, month, and day pillars. Each opens the normal calendar with separate browser-local notes and settings. These are local pseudo accounts; they do not have cloud credentials or cross-device synchronization.</p>
+      <div class="demo-table-scroll"><table><thead><tr><th>Account</th><th>年</th><th>月</th><th>日</th><th>时</th><th>旬</th><th>Calendar</th></tr></thead><tbody id="demo-accounts-body"></tbody></table></div><p id="demo-status" role="status"></p>
     </section>
     <section id="settings-app" class="settings-card release-bar" tabindex="-1" aria-label="App version and updates">
       <h2>App</h2>
@@ -288,15 +303,19 @@
       <div id="shensha-period-results"></div>
     </section>
   </main>
-  <script src="release.js?v=0.1.0-dev.49" defer></script>
-  <script src="translations.js?v=0.1.0-dev.49" defer></script>
-  <script src="i18n.js?v=0.1.0-dev.49" defer></script>
-  <script src="sync-config.js?v=0.1.0-dev.49" defer></script>
-  <script src="sync.js?v=0.1.0-dev.49" defer></script>
-  <script src="shensha.js?v=0.1.0-dev.49" defer></script>
-  <script src="notes.js?v=0.1.0-dev.49" defer></script>
-  <script src="app.js?v=0.1.0-dev.49" defer></script>
-  <script src="install.js?v=0.1.0-dev.49" defer></script>
-  <script src="updates.js?v=0.1.0-dev.49" defer></script>
+  <script src="release.js?v=0.1.0-dev.50" defer></script>
+  <script src="translations.js?v=0.1.0-dev.50" defer></script>
+  <script src="four-pillars.js?v=0.1.0-dev.50" defer></script>
+  <script src="demo-workspaces.js?v=0.1.0-dev.50" defer></script>
+  <script src="i18n.js?v=0.1.0-dev.50" defer></script>
+  <script src="sync-config.js?v=0.1.0-dev.50" defer></script>
+  <script src="sync.js?v=0.1.0-dev.50" defer></script>
+  <script src="pillar-checker.js?v=0.1.0-dev.50" defer></script>
+  <script src="shensha.js?v=0.1.0-dev.50" defer></script>
+  <script src="migration.js?v=0.1.0-dev.50" defer></script>
+  <script src="notes.js?v=0.1.0-dev.50" defer></script>
+  <script src="app.js?v=0.1.0-dev.50" defer></script>
+  <script src="install.js?v=0.1.0-dev.50" defer></script>
+  <script src="updates.js?v=0.1.0-dev.50" defer></script>
 </body>
 </html>

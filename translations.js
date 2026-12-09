@@ -2051,3 +2051,20 @@ window.DAYMARK_TRANSLATIONS = {
     "fr": "Interface française et dates du calendrier localisées."
   }
 };
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Add reviewed four-pillar checks, twelve demo accounts, and Calendar182 backup imports.': {
+  zh:'新增已审阅的四柱神煞检查、十二个示例账号及 Calendar182 备份导入。',
+  ja:'確認済みの四柱神煞チェック、12 個のデモアカウント、Calendar182 バックアップのインポートを追加しました。',
+  ru:'Добавлены проверенные правила четырёх столпов, двенадцать демопрофилей и импорт резервных копий Calendar182.',
+  fr:'Ajout des règles vérifiées des quatre piliers, de douze profils de démonstration et de l’import des sauvegardes Calendar182.'
+ },
+ 'Preview calendar targets': {zh:'预览日历目标',ja:'カレンダー対象をプレビュー',ru:'Предпросмотр целей календаря',fr:'Aperçu des cibles du calendrier'},
+ 'Apply preview to editor': {zh:'将预览应用到编辑区',ja:'プレビューを編集欄に適用',ru:'Применить предпросмотр в редакторе',fr:'Appliquer l’aperçu dans l’éditeur'},
+ 'Export Shensha settings': {zh:'导出神煞设置',ja:'神煞設定をエクスポート',ru:'Экспорт настроек шэньша',fr:'Exporter les réglages Shensha'},
+ 'Import Shensha settings': {zh:'导入神煞设置',ja:'神煞設定をインポート',ru:'Импорт настроек шэньша',fr:'Importer les réglages Shensha'},
+ 'Stage imported settings': {zh:'将导入设置放入编辑区',ja:'インポート設定を編集欄に配置',ru:'Поместить настройки в редактор',fr:'Placer les réglages importés dans l’éditeur'},
+ 'Cancel settings import': {zh:'取消设置导入',ja:'設定のインポートをキャンセル',ru:'Отменить импорт настроек',fr:'Annuler l’import des réglages'},
+ 'Demo accounts · 示例账号': {zh:'示例账号',ja:'デモアカウント',ru:'Демопрофили',fr:'Profils de démonstration'},
+ 'Enter the stems and branches yourself. The checker uses your input as entered. Leave both hour fields blank when the hour pillar is unknown. Select 旬 independently for Kongwang.': {zh:'由用户直接输入天干、地支，检查以输入为准。时柱未知时，将时柱两项均留空。空亡用旬另行选择。',ja:'干支を直接入力してください。入力内容に基づいて確認します。時柱が不明な場合は両方の欄を空欄にします。空亡用の旬は別に選択します。',ru:'Введите небесные стволы и земные ветви напрямую. Проверка использует введённые значения. Если часовой столп неизвестен, оставьте оба поля пустыми. Сюнь для пустоты выбирается отдельно.',fr:'Saisissez directement les troncs et branches. La vérification utilise votre saisie. Si le pilier de l’heure est inconnu, laissez ses deux champs vides. Choisissez séparément le xun pour Kongwang.'}
+});

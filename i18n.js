@@ -3,7 +3,7 @@
   const locales = {en:'en-US', zh:'zh-CN', ru:'ru-RU', fr:'fr-FR', ja:'ja-JP'};
   const normalize = code => String(code || '').toLowerCase().split(/[-_]/)[0];
   let language = (navigator.languages || [navigator.language]).map(normalize).find(code => locales[code]) || 'en';
-  try { const saved = localStorage.getItem('daymark.language'); if (locales[saved]) language = saved; } catch {}
+  try { const saved = localStorage.getItem(window.DaymarkDemo.key('daymark.language')); if (locales[saved]) language = saved; } catch {}
   function t(key, params = {}) {
     const text = language === 'en' ? key : messages[key]?.[language] ?? key;
     return text.replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(params, name)
@@ -44,7 +44,7 @@
     if (!locales[event.target.value]) return;
     language = event.target.value;
     let warning = '';
-    try { localStorage.setItem('daymark.language',language); }
+    try { localStorage.setItem(window.DaymarkDemo.key('daymark.language'),language); }
     catch { warning = 'Language changed for this session; your browser could not save the preference.'; }
     apply();
     setText('#language-status',warning);

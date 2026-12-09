@@ -1,7 +1,7 @@
-importScripts('./release.js?v=0.1.0-dev.49');
+importScripts('./release.js?v=0.1.0-dev.50');
 const CACHE = `daymark-shell-${self.DAYMARK_RELEASE.version}`;
 // Match the versioned URLs in index.html so online and offline loads use the same assets.
-const ASSETS = ['./', './index.html', './styles.css?v=0.1.0-dev.49', './app.js?v=0.1.0-dev.49', './shensha.js?v=0.1.0-dev.49', './translations.js?v=0.1.0-dev.49', './i18n.js?v=0.1.0-dev.49', './notes.js?v=0.1.0-dev.49', './sync.js?v=0.1.0-dev.49', './sync-config.js?v=0.1.0-dev.49', './install.js?v=0.1.0-dev.49', './release.js?v=0.1.0-dev.49', './updates.js?v=0.1.0-dev.49', './manifest.webmanifest', './icons/calendar-192.png', './icons/calendar-512.png'];
+const ASSETS = ['./four-pillars.js?v=0.1.0-dev.50', './pillar-checker.js?v=0.1.0-dev.50', './demo-workspaces.js?v=0.1.0-dev.50', './migration.js?v=0.1.0-dev.50', './', './index.html', './styles.css?v=0.1.0-dev.50', './app.js?v=0.1.0-dev.50', './shensha.js?v=0.1.0-dev.50', './translations.js?v=0.1.0-dev.50', './i18n.js?v=0.1.0-dev.50', './notes.js?v=0.1.0-dev.50', './sync.js?v=0.1.0-dev.50', './sync-config.js?v=0.1.0-dev.50', './install.js?v=0.1.0-dev.50', './release.js?v=0.1.0-dev.50', './updates.js?v=0.1.0-dev.50', './manifest.webmanifest', './icons/calendar-192.png', './icons/calendar-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))));
 });
@@ -14,6 +14,10 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  const scope=new URL(self.registration.scope);
+  if(event.request.mode==='navigate'&&url.origin===scope.origin&&(url.pathname===scope.pathname||url.pathname===scope.pathname+'index.html')){
+    event.respondWith(fetch(event.request).catch(async()=>await caches.match('./index.html')||Response.error()));return;
+  }
   const allowed = ASSETS.map(asset => new URL(asset, self.registration.scope).href);
   if (!allowed.includes(url.href.split('#')[0])) return;
   event.respondWith(fetch(event.request).then(response => {

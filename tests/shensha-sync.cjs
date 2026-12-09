@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true});try{
  const metadata=new Map();let offlineA=false, delayReadA=false, releaseRead=null;
  async function device(name){const context=await browser.newContext({locale:'en-US',serviceWorkers:'block'});
- await context.route('**/sync-config.js',r=>r.fulfill({contentType:'text/javascript',body:"window.DAYMARK_SYNC={url:'https://cloud.test',publishableKey:'test'}"}));
+ await context.route('**/sync-config.js*',r=>r.fulfill({contentType:'text/javascript',body:"window.DAYMARK_SYNC={url:'https://cloud.test',publishableKey:'test'}"}));
  await context.route('https://cloud.test/**',async r=>{
   if(name==='A'&&offlineA)return r.abort('failed');
   const req=r.request(),url=new URL(req.url()),body=req.postDataJSON();let data={};
@@ -35,7 +35,7 @@ const assert=require('node:assert/strict');
  await a.locator('#shensha-use-local').click();await synced(a);await a.waitForFunction(()=>document.querySelector('#shensha-status').textContent==='Shensha selections synced.');
  assert.equal(metadata.get('alice').other,'preserve-me');assert.deepEqual(metadata.get('alice').daymark_shensha.settings.tiande.targets,[0]);
  await b.goto('http://127.0.0.1:8769/');await login(b,'alice');assert(await b.locator('#shensha-tiande').isChecked());assert(await b.locator('#shensha-picker-custom1 input[value="庚辰"]').isChecked());
- await choose(b,'tiande',['乙']);await save(b);await sync(a);assert(await a.locator('#shensha-picker-tiande input[value="乙"]').isChecked());
+ await choose(b,'tiande',['乙']);await b.locator('#pillar-month-stem').selectOption('甲');await b.locator('#pillar-month-branch').selectOption('未');await b.locator('#pillar-xun').selectOption('甲子');await b.locator('[data-origin-for=tiande][value=ming]').check();await save(b);await sync(a);assert(await a.locator('#shensha-picker-tiande input[value="乙"]').isChecked());assert.equal(await a.locator('#pillar-month-branch').inputValue(),'未');assert.equal(await a.locator('#pillar-hour-stem').inputValue(),'');assert.equal(await a.locator('#pillar-xun').inputValue(),'甲子');assert(await a.locator('[data-origin-for=tiande][value=ming]').isChecked());
  // Background pulls preserve unsaved picker edits.
  await choose(a,'tiande',['丙']);await choose(b,'tiande',['丁']);await save(b);await sync(a);
  assert(await a.locator('#shensha-picker-tiande input[value="丙"]').isChecked());assert.equal(await a.evaluate(()=>window.DaymarkNotes.canReload()),false);

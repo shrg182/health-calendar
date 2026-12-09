@@ -1,7 +1,7 @@
 (() => {
   const $ = selector => document.querySelector(selector);
   const {t, setText} = window.DaymarkI18n;
-  const key = 'daymark.shensha.v1';
+  const key = window.DaymarkDemo.key('daymark.shensha.v1');
   const stems = [...'甲乙丙丁戊己庚辛壬癸'];
   const branches = [...'子丑寅卯辰巳午未申酉戌亥'];
   const pillars = Array.from({length:60}, (_, i) => stems[i % 10] + branches[i % 12]);
@@ -60,8 +60,11 @@
         || (entry.enabled && !entry.targets.length)) throw Error('Invalid matching settings.');
       const targets = [...new Set(entry.targets)].filter(value=>allowedFor(id).includes(value));
       if (targets.length !== new Set(entry.targets).size) adjusted = true;
-      result[id] = {enabled:entry.enabled && targets.length > 0,targets};
+      if(entry.origin!==undefined&&!['ming','yun','unclassified'].includes(entry.origin))throw Error('Invalid strength.');
+      if(entry.effect!==undefined&&!['positive','negative','neutral'].includes(entry.effect))throw Error('Invalid effect.');
+      result[id] = {enabled:entry.enabled && targets.length > 0,targets,...(entry.origin?{origin:entry.origin}:{}),...(entry.effect?{effect:entry.effect}:{})};
     }
+    if(raw._fourPillars!==undefined)result._fourPillars=window.DaymarkFourPillars.validateProfile(raw._fourPillars);
     return result;
   }
   let settings = empty(), loadWarning = false;
@@ -96,8 +99,10 @@
       picker.selected.clear();rule.targets.forEach(value=>picker.selected.add(value));
       $(`#shensha-${id}`).checked=rule.enabled;
       picker.options.forEach((option,value)=>{option.checked=picker.selected.has(value);});
+      rowChoices(id,rule);
       picker.updateEnabled();
     }
+    window.DaymarkFourPillars.setProfile(settings._fourPillars);
     render();renderPeriod();importVisibility();
   }
   function setAccount(user) {
@@ -169,6 +174,8 @@
       const badge = document.createElement('span');
       const isVoid=id==='kongwang';
       badge.className = `shensha-badge ${isVoid ? 'kongwang' : kind}${kind === 'custom' ? ' important' : ''}`;
+      if(kind==='custom'&&settings[id].effect)badge.classList.add('effect-'+settings[id].effect);
+      if(settings[id].origin){badge.dataset.origin=settings[id].origin;badge.classList.add('origin-'+settings[id].origin);}
       const count=counts[id]||1;
       badge.dataset.shensha = id;badge.dataset.count=String(count);
       badge.classList.toggle('intense',count>3 && !isVoid && kind!=='custom');
@@ -177,6 +184,7 @@
       const title=itemNames[id] ? t(itemNames[id]) : label;
       badge.textContent = `${kind === 'custom' ? value : title + (count>1 ? ' ' : '') + (count>1 ? (kind === 'shen' ? '+' : '-').repeat(count) : '')}`;
       if(kind !== 'custom')badge.setAttribute('aria-label',`${title} · ${(kind==='shen'?'+':'-').repeat(count)} · ${t(names[kind])}`);
+      if(settings[id].origin==='ming'||settings[id].origin==='yun'){const origin=document.createElement('small');origin.textContent=settings[id].origin==='ming'?' · 命':' · 运';badge.append(origin);}
       container.append(badge);
     }
   }
@@ -201,7 +209,7 @@
   const scopeNames={year:'Year pillar',month:'Month pillar',day:'Day pillar',hour:'Hour pillar'};
   // Hours amplify an item already encountered in at least two longer pillars.
   function timeText(minutes) {return `${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;}
-  const zoneKey = 'daymark.shensha.timezone.v1';
+  const zoneKey = window.DaymarkDemo.key('daymark.shensha.timezone.v1');
   const deviceZone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
   const validZone = value => {
     try { return new Intl.DateTimeFormat('en', {timeZone:value}).resolvedOptions().timeZone; }
@@ -323,9 +331,9 @@
     root.append(details);
   }
   let resultPage=0, referenceDate=null;
-  try {if(localStorage.getItem('daymark.shensha.display.v1')==='cards')$('#shensha-display').value='cards';} catch {}
+  try {if(localStorage.getItem(window.DaymarkDemo.key('daymark.shensha.display.v1'))==='cards')$('#shensha-display').value='cards';} catch {}
   $('#shensha-display').addEventListener('change',()=>{
-    try {localStorage.setItem('daymark.shensha.display.v1',$('#shensha-display').value);} catch {}
+    try {localStorage.setItem(window.DaymarkDemo.key('daymark.shensha.display.v1'),$('#shensha-display').value);} catch {}
     renderPeriod();
   });
   const pageDays=31;
@@ -412,6 +420,10 @@
     for (const selector of ['#shensha-zone-summary','#shensha-zone-current'])
       setText(selector,'Shensha time zone: {zone}. Hour slots use this zone’s clock time.',{zone:activeZone()});
   }
+  function rowChoices(id,rule){
+    document.querySelectorAll(`[data-origin-for="${id}"]`).forEach(input=>input.checked=input.value===(rule.origin||'unclassified'));
+    document.querySelectorAll(`[data-effect-for="${id}"]`).forEach(input=>input.checked=input.value===(rule.effect||''));
+  }
   const pickers = new Map();
   for (const kind of ['shen','sha','custom']) {
     const group = document.createElement('fieldset');
@@ -479,10 +491,19 @@
       details.append(panel);picker.append(chips,details);updateEnabled();
       check.addEventListener('change',()=>{markDirty();updateEnabled();});
       pickers.set(id,{selected,summary,options:optionChecks,updateEnabled,nameLabel});
-      row.append(checkLabel,picker); group.append(row);
+      const choices=document.createElement('div');choices.className='shensha-manual-choices';
+      for(const origin of ['ming','yun']){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=origin;input.dataset.originFor=id;input.setAttribute('aria-label',id+' '+origin);input.checked=settings[id].origin===origin;label.append(input,origin==='ming'?'命':'运');choices.append(label);input.addEventListener('change',()=>{if(input.checked)choices.querySelectorAll('[data-origin-for]').forEach(other=>{if(other!==input)other.checked=false;});markDirty();});}
+      if(kind==='custom')for(const effect of ['positive','negative','neutral']){const label=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.value=effect;input.dataset.effectFor=id;input.setAttribute('aria-label',id+' '+effect);input.checked=settings[id].effect===effect;label.append(input,effect);choices.append(label);input.addEventListener('change',()=>{if(input.checked)choices.querySelectorAll('[data-effect-for]').forEach(other=>{if(other!==input)other.checked=false;});markDirty();});}
+      row.append(checkLabel,choices,picker); group.append(row);
     }
     $('#shensha-fields').append(group);
   }
+  window.DaymarkFourPillars.mount({name:id=>items.find(item=>item[0]===id)?.[1]||id,dirty:markDirty,isDirty:()=>dirty,owner:()=>accountId,validate,snapshot:()=>JSON.parse(JSON.stringify(settings)),stage(value){settings=validate(value);applyWidgets();markDirty();},apply(rows){
+    const grouped=new Map();for(const row of rows){if(!grouped.has(row.id))grouped.set(row.id,new Set());grouped.get(row.id).add(row.target);}
+    for(const [id,targets] of grouped){const picker=pickers.get(id);picker.selected.clear();for(const target of targets){if(allowedFor(id).includes(target))picker.selected.add(target);}$('#shensha-'+id).checked=picker.selected.size>0;picker.options.forEach((option,value)=>option.checked=picker.selected.has(value));picker.updateEnabled();}
+    markDirty();
+  }});
+  window.DaymarkFourPillars.setProfile(settings._fourPillars);
   $('#shensha-form').addEventListener('submit', event => {
     event.preventDefault();
     const draft = empty();
@@ -494,7 +515,11 @@
         pickers.get(id).summary.focus(); return;
       }
       draft[id] = {enabled,targets:targets.filter(value => allowedFor(id).includes(value))};
+      const origin=document.querySelector(`[data-origin-for="${id}"]:checked`)?.value;
+      const effect=document.querySelector(`[data-effect-for="${id}"]:checked`)?.value;
+      if(origin)draft[id].origin=origin;if(effect)draft[id].effect=effect;
     }
+    try{draft._fourPillars=window.DaymarkFourPillars.readProfile();}catch(error){$('#shensha-status').textContent=error.message;return;}
     settings = validate(draft);dirty=false;
     if(accountId)pending=true;
     try {

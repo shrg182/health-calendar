@@ -1,6 +1,6 @@
 (() => {
   const config = window.DAYMARK_SYNC || {};
-  const enabled = Boolean(config.url && config.publishableKey);
+  const enabled = Boolean(config.url && config.publishableKey && !window.DaymarkDemo?.current);
   // Email confirmation redirects can include credentials in the fragment.
   // This app uses password sign-in; discard callback credentials immediately.
   const callback = new URLSearchParams(location.hash.slice(1));
@@ -16,6 +16,7 @@
   let remembered = false;
   const storageKey = `daymark.auth.v1:${config.url || ''}`;
   function savedSession() {
+    if(window.DaymarkDemo?.current)return null;
     try {
       const data = JSON.parse(localStorage.getItem(storageKey));
       return data && typeof data.refresh_token === 'string' && typeof data.user?.id === 'string' ? data : null;
@@ -67,25 +68,27 @@
     ...Array.from({length:60},(_,i)=>preferenceStems[i%10]+preferenceBranches[i%12])];
   function encodePreferences(settings) {
     return {version:1,encoding:'target-indices-v1',settings:Object.fromEntries(
-      Object.entries(settings).map(([id,rule])=>[id,{enabled:rule.enabled,targets:rule.targets.map(value=>{
+      Object.entries(settings).filter(([id])=>id!=='_fourPillars').map(([id,rule])=>[id,{enabled:rule.enabled,...(rule.origin?{origin:rule.origin}:{}),...(rule.effect?{effect:rule.effect}:{}),targets:rule.targets.map(value=>{
         const index=preferenceTargets.indexOf(value);
         if(index<0)throw Error('Invalid matching settings.');
         return index;
       })}])
-    )};
+    ),...(settings._fourPillars?{fourPillars:settings._fourPillars}:{})};
   }
   function decodePreferences(raw) {
     if(raw === null || raw === undefined)return null;
     if(!raw.encoding)return raw; // Read the plain-text version if already present.
     if(raw.encoding !== 'target-indices-v1' || !raw.settings || typeof raw.settings !== 'object')
       throw Error('Unsupported Shensha settings version.');
-    return {...raw,settings:Object.fromEntries(Object.entries(raw.settings).map(([id,rule])=>{
+    const decoded={...raw,settings:Object.fromEntries(Object.entries(raw.settings).map(([id,rule])=>{
       if(!Array.isArray(rule?.targets))throw Error('Invalid matching settings.');
-      return [id,{enabled:rule.enabled,targets:rule.targets.map(index=>{
+      return [id,{enabled:rule.enabled,...(rule.origin?{origin:rule.origin}:{}),...(rule.effect?{effect:rule.effect}:{}),targets:rule.targets.map(index=>{
         if(!Number.isInteger(index) || index<0 || index>=preferenceTargets.length)throw Error('Invalid matching settings.');
         return preferenceTargets[index];
       })}];
     }))};
+    if(raw.fourPillars)decoded.settings._fourPillars=raw.fourPillars;
+    return decoded;
   }
   window.DaymarkSync = {
     enabled,

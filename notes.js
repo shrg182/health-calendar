@@ -28,12 +28,14 @@
   const cloud = window.DaymarkSync;
   function openDB(name) { return new Promise((resolve, reject) => {
     const request = indexedDB.open(name, 1);
-    request.onupgradeneeded = () => request.result.createObjectStore('notes', { keyPath:'date' });
+    request.onupgradeneeded = () => {const store=request.result.createObjectStore('notes', { keyPath:'date' });
+      if(window.DaymarkDemo?.current&&name===window.DaymarkDemo.database){const profile=window.DaymarkDemo.current;store.put({date:'2026-12-09',text:profile.name+' · Fictional example note. '+Object.values(profile.birth).filter(Boolean).join('、')+(profile.birth.hour?'':' · Hour pillar unknown.'),createdAt:'2026-12-09T12:00:00Z',updatedAt:'2026-12-09T12:00:00Z',deleted:false});}
+    };
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
     request.onblocked = () => reject(new Error('Close other Daymark tabs and try again.'));
   }); }
-  let dbReady = openDB('daymark-notes');
+  let dbReady = openDB(window.DaymarkDemo.database);
   async function transaction(mode, action) {
     const db = await dbReady;
     return new Promise((resolve, reject) => {
@@ -136,9 +138,9 @@
       const file = event.target.files[0];
       if (!file) return;
       if (file.size > 10 * 1024 * 1024) throw Error('Backup must be smaller than 10 MB.');
-      const data = JSON.parse(await file.text());
+      const raw = JSON.parse(await file.text());
+      const data=window.DaymarkMigration.notes(raw);
       if (account !== importAccount || switching) return;
-      if (data.app !== 'daymark' || data.version !== 1 || !Array.isArray(data.notes)) throw Error('Choose a Daymark version 1 backup.');
       const seen = new Set();
       for (const item of data.notes) {
         if (!item || !validDate(item.date) || seen.has(item.date) || typeof item.text !== 'string' || !item.text.trim() || item.text.length > 20000 || !['createdAt','updatedAt'].every(key => typeof item[key] === 'string' && Number.isFinite(Date.parse(item[key])))) throw Error('Backup contains invalid or duplicate notes. Nothing was imported.');
@@ -147,6 +149,7 @@
       pendingImport = data.notes.map(({date,text,createdAt,updatedAt}) => ({date,text,createdAt,updatedAt}));
       const conflicts = pendingImport.filter(note => records.has(note.date)).length;
       setText('#import-summary', '{count} notes ready to import; {conflicts} dates already have notes. Review before importing.', {count:pendingImport.length, conflicts});
+      if(data.source==='calendar182')$('#import-summary').append(document.createTextNode(` Calendar182: ${data.deleted} deleted records and ${data.history} history entries are not applied to Daymark’s current notes. Keep the original backup for history and recovery. Import Shensha settings separately below.`));
       $('#import-conflicts').value = 'keep'; $('#import-preview').hidden = false;
       setText('#backup-status', '');
     } catch (error) { setText('#backup-status', error instanceof SyntaxError ? 'Invalid JSON backup. Nothing was imported.' : error.message); }
@@ -237,6 +240,7 @@
   });
   function accountUI() {
     if (account) setText('#account-label', 'Signed in as {email}', {email:account.email});
+    else if(window.DaymarkDemo?.current)$('#account-label').textContent=window.DaymarkDemo.current.name+' · Browser-local demo';
     else setText('#account-label', 'Local notes · this browser only');
     $('#toggle-password-form').hidden = !account;
     $('#toggle-password-form').setAttribute('aria-expanded','false');
@@ -253,7 +257,7 @@
   }
   async function switchStore(user) {
     const previous = await dbReady;
-    const nextDB = await openDB(user ? `daymark-account-${user.id}` : 'daymark-notes');
+    const nextDB = await openDB(user ? `daymark-account-${user.id}` : window.DaymarkDemo.database);
     let all;
     try {
       all = await new Promise((resolve, reject) => {
@@ -409,7 +413,7 @@
   }
   if (!cloud?.enabled) {
     for (const element of $('#account-form').elements) element.disabled = true;
-    status('Cloud sync is not configured. Local notes and backups remain available.', true);
+    if(window.DaymarkDemo?.current){accountUI();status('Demo workspace: notes and settings stay in this browser; cloud sign-in is available in the real workspace.',true);}else status('Cloud sync is not configured. Local notes and backups remain available.', true);
   } else {
     status(cloud.callbackMessage || 'Sign in to access your account notes. On shared devices, local notes are visible to anyone using this browser.');
     restoreAccount();

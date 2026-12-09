@@ -22,6 +22,11 @@ jobs:
         run: |
           node --check app.js
           node --check shensha.js
+          node --check four-pillars.js
+          node --check pillar-checker.js
+          node --check demo-workspaces.js
+          node --check migration.js
+          node tests/four-pillars.cjs
           node --check i18n.js
           node --check translations.js
           node --check notes.js
@@ -36,7 +41,7 @@ jobs:
       - name: Prepare website
         run: |
           mkdir _site
-          cp index.html styles.css app.js shensha.js translations.js i18n.js notes.js sync.js sync-config.js install.js release.js updates.js service-worker.js manifest.webmanifest _site/
+          cp index.html styles.css app.js shensha.js four-pillars.js pillar-checker.js demo-workspaces.js migration.js translations.js i18n.js notes.js sync.js sync-config.js install.js release.js updates.js service-worker.js manifest.webmanifest _site/
           cp -R icons _site/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
