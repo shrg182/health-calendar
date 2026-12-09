@@ -1,7 +1,7 @@
-importScripts('./release.js?v=0.1.0-dev.57');
+importScripts('./release.js?v=0.1.0-dev.58');
 const CACHE = `daymark-shell-${self.DAYMARK_RELEASE.version}`;
 // Match the versioned URLs in index.html so online and offline loads use the same assets.
-const ASSETS = ['./backup-archives.js?v=0.1.0-dev.57', './four-pillars.js?v=0.1.0-dev.57', './pillar-checker.js?v=0.1.0-dev.57', './demo-workspaces.js?v=0.1.0-dev.57', './migration.js?v=0.1.0-dev.57', './', './index.html', './styles.css?v=0.1.0-dev.57', './app.js?v=0.1.0-dev.57', './shensha.js?v=0.1.0-dev.57', './translations.js?v=0.1.0-dev.57', './i18n.js?v=0.1.0-dev.57', './notes.js?v=0.1.0-dev.57', './sync.js?v=0.1.0-dev.57', './sync-config.js?v=0.1.0-dev.57', './install.js?v=0.1.0-dev.57', './release.js?v=0.1.0-dev.57', './updates.js?v=0.1.0-dev.57', './manifest.webmanifest', './icons/calendar-192.png', './icons/calendar-512.png'];
+const ASSETS = ['./backup-archives.js?v=0.1.0-dev.58', './four-pillars.js?v=0.1.0-dev.58', './pillar-checker.js?v=0.1.0-dev.58', './demo-workspaces.js?v=0.1.0-dev.58', './migration.js?v=0.1.0-dev.58', './', './index.html', './styles.css?v=0.1.0-dev.58', './app.js?v=0.1.0-dev.58', './shensha.js?v=0.1.0-dev.58', './translations.js?v=0.1.0-dev.58', './i18n.js?v=0.1.0-dev.58', './notes.js?v=0.1.0-dev.58', './sync.js?v=0.1.0-dev.58', './sync-config.js?v=0.1.0-dev.58', './install.js?v=0.1.0-dev.58', './release.js?v=0.1.0-dev.58', './updates.js?v=0.1.0-dev.58', './manifest.webmanifest', './icons/calendar-192.png', './icons/calendar-512.png'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(url=>new Request(url,{cache:'reload'})))));
 });

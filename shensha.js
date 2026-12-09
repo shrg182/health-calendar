@@ -180,7 +180,7 @@
       const line=document.createElement('p');line.textContent=t(name)+': '+(rows.length?rows.map(row=>`${t(labels[row.scope])} ${row.pillar}`).join(' · '):'0');section.append(line);
     }
     if(result.natalMissing.length){const partial=document.createElement('p');partial.textContent=t('Natal pillars are incomplete. Counts include known matches only; the missing hour is not inferred.');section.append(partial);}
-    const note=document.createElement('p');note.className='detail-note';note.textContent=t('Matching counts only; effect weights and event probabilities are not assigned.');section.append(note);root.append(section);
+    root.append(section);
   }
   // Legacy targets remain available when no natal inputs have been entered.
   function matches(pillar) {

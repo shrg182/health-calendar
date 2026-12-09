@@ -2134,3 +2134,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Remove order numbers and show additional events at the end of Sha.': {zh:'移除顺序编号，并在煞组末尾显示附加事件。',ja:'番号を削除し、煞グループの末尾に追加項目を表示します。',ru:'Номера убраны, дополнительные события показаны в конце группы ша.',fr:'Les numéros sont retirés et les événements supplémentaires apparaissent à la fin du groupe Sha.'},
  'Additional events': {zh:'附加事件',ja:'追加項目',ru:'Дополнительные события',fr:'Événements supplémentaires'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Remove the explanatory sentence below Sheep Blade counts.': {zh:'移除羊刃计数下方的说明句。',ja:'羊刃の集計の下にある説明文を削除しました。',ru:'Убрано пояснение под счётчиками «Овечьего клинка».',fr:'La phrase explicative sous les comptes de la Lame du Mouton est retirée.'}
+});
