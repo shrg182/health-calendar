@@ -2165,3 +2165,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Limit Shensha item choices to their defined matching elements.': {zh:'神煞项目仅提供其定义中的匹配干支。',ja:'神煞の選択肢を定義された一致要素に限定しました。',ru:'Выбор элементов шэньша ограничен значениями из их правил.',fr:'Les choix Shensha sont limités aux éléments définis par leurs règles.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Keep Shensha settings and calendar results in definition order.': {zh:'神煞设置和日历结果统一采用定义列表顺序。',ja:'神煞設定とカレンダー結果を定義一覧の順序に統一しました。',ru:'Настройки шэньша и результаты календаря следуют порядку определений.',fr:'Les réglages Shensha et les résultats du calendrier suivent l’ordre des définitions.'}
+});

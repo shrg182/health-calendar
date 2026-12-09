@@ -4,6 +4,8 @@ const stems=[...'甲乙丙丁戊己庚辛壬癸'],branches=[...'子丑寅卯辰�
 const targetsFor=()=>['丙子','丁丑','戊寅','辛卯','壬辰','癸巳','丙午','丁未','戊申','辛酉','壬戌','癸亥'];
 const xunNames=['甲子','甲戌','甲申','甲午','甲辰','甲寅']
 const reviewedIds =['tiande','yuede','tianyi','lushen','wenchang','huagai','jiangxing','yima','jinyu','tianyi-medical','yangren','kongwang','taohua','yinyang','tianluodiwang','jiesha']
+// Follow the reviewed definition list; additional and custom items come last.
+const displayOrder=Object.freeze([...reviewedIds,'zaisha','shie','custom1','custom2','custom3']);
 const stemTables ={
  tianyi:['丑未','子申','亥酉','亥酉','丑未','子申','寅午','寅午','卯巳','卯巳'],
  lushen:[...'寅卯巳午巳午申酉亥子'],wenchang:[...'巳午申酉申酉亥子寅卯'],
@@ -47,7 +49,7 @@ function fourPillarMatches(birth ,xun='',collect) {
  if(targetsFor('yinyang').includes(birth.day))result.push({id:'yinyang',source:'day',target:birth.day,scope:'day'})
  return result
 }
-window.DaymarkFourPillars={stems,branches,yangrenTargets:stemTables.yangren,birthScopes,xunNames,reviewedIds,matches:fourPillarMatches,derive(birth,xun){const rows=[];fourPillarMatches(birth,xun,rows);return rows;}};
+window.DaymarkFourPillars={displayOrder,stems,branches,yangrenTargets:stemTables.yangren,birthScopes,xunNames,reviewedIds,matches:fourPillarMatches,derive(birth,xun){const rows=[];fourPillarMatches(birth,xun,rows);return rows;}};
 })();
 (() => {
  const api=window.DaymarkFourPillars;

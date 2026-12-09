@@ -1,6 +1,8 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const context={window:{}};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../four-pillars.js'),'utf8'),context);
 const api=context.window.DaymarkFourPillars,plain=x=>JSON.parse(JSON.stringify(x));
+assert.deepEqual(plain(api.displayOrder),[...plain(api.reviewedIds),'zaisha','shie','custom1','custom2','custom3']);
+assert.deepEqual(plain(api.reviewedIds),['tiande','yuede','tianyi','lushen','wenchang','huagai','jiangxing','yima','jinyu','tianyi-medical','yangren','kongwang','taohua','yinyang','tianluodiwang','jiesha']);
 const birth=(year='',month='',day='',hour='')=>({year,month,day,hour});
 for(const id of ['tiande','yuede'])assert(api.matches(birth('','甲未')).some(row=>row.id===id&&row.scope==='month'));
 assert(api.matches(birth('乙巳','甲子')).some(row=>row.id==='tiande'&&row.target==='巳'));

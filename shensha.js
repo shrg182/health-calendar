@@ -18,6 +18,8 @@
     ['custom1','①','custom','pillar'], ['custom2','②','custom','pillar'],
     ['custom3','③','custom','pillar']
   ];
+  const displayOrder=window.DaymarkFourPillars.displayOrder;
+  items.sort((a,b)=>displayOrder.indexOf(a[0])-displayOrder.indexOf(b[0]));
   const additionalIds=new Set(['zaisha','shie']);
   // Explanatory localized labels; retain Chinese to distinguish traditional names.
   const itemNames = {
