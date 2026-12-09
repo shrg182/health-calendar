@@ -490,14 +490,14 @@
       const selected = new Set(settings[id].targets);
       const chips = document.createElement('div'); chips.className = 'shensha-chips';
       const details = document.createElement('details'); details.id = `shensha-picker-${id}`;
-      const summary = document.createElement('summary'); setText(summary,'Choose targets');
+      const summary = document.createElement('summary'); setText(summary,'Choose items');
       summary.setAttribute('aria-label',itemName(id,label) + ' · ' + t('Matching targets'));
       details.append(summary);
       const panel = document.createElement('div'); panel.className = 'shensha-options';
       const optionChecks = new Map();
       function updateChips() {
         chips.replaceChildren();
-        setText(summary,'Choose targets ({count})',{count:selected.size});
+        setText(summary,'Choose items ({count})',{count:selected.size});
         if(!selected.size){const empty=document.createElement('span');empty.className='shensha-no-targets';setText(empty,'No targets selected');chips.append(empty);}
         for (const value of selected) {
           const chip = document.createElement('button'); chip.type = 'button'; chip.className = 'shensha-chip';

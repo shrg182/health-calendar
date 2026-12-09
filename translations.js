@@ -2151,3 +2151,9 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Remove Search targets inputs from Shensha selection.': {zh:'移除神煞选择区的“搜索目标”输入框。',ja:'神煞の選択から対象検索の入力欄を削除しました。',ru:'Поля поиска целей удалены из выбора шэньша.',fr:'Les champs de recherche de cibles sont retirés de la sélection Shensha.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Choose items': {zh:'选择项目',ja:'項目を選択',ru:'Выбрать элементы',fr:'Choisir les éléments'},
+ 'Choose items ({count})': {zh:'选择项目（{count}）',ja:'項目を選択（{count}）',ru:'Выбрать элементы ({count})',fr:'Choisir les éléments ({count})'},
+ 'Rename Choose targets to Choose items in Shensha selection.': {zh:'将神煞选择区的“选择目标”改为“选择项目”。',ja:'神煞の選択で「対象を選択」を「項目を選択」に変更しました。',ru:'В выборе шэньша заголовок изменён на «Выбрать элементы».',fr:'Le titre de la sélection Shensha devient «Choisir les éléments».'}
+});
