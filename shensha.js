@@ -48,6 +48,7 @@
     tianluodiwang:'戌亥辰巳', jiesha:'巳亥寅申'
   };
   function groupsFor(id) {
+    if (id === 'tiande') return [['', [...definedTargets.tiande]]];
     if (id === 'yinyang') return [['Stem-branch pairs',yinYangMismatch]];
     if (id === 'shie') return [['Stem-branch pairs',tenDefeats]];
     if (definedTargets[id]) {
@@ -524,7 +525,9 @@
       }
       for (const [title,values] of groupsFor(id)) {
         const section = document.createElement('fieldset');
-        if (title === 'Heavenly Stems' || title === 'Earthly Branches') {
+        if (!title) {
+          section.setAttribute('aria-label',label);
+        } else if (title === 'Heavenly Stems' || title === 'Earthly Branches') {
           section.setAttribute('aria-label',t(title));
         } else {
           const heading = document.createElement('legend');setText(heading,title);section.append(heading);

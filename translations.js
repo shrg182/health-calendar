@@ -2169,3 +2169,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Keep Shensha settings and calendar results in definition order.': {zh:'神煞设置和日历结果统一采用定义列表顺序。',ja:'神煞設定とカレンダー結果を定義一覧の順序に統一しました。',ru:'Настройки шэньша и результаты календаря следуют порядку определений.',fr:'Les réglages Shensha et les résultats du calendrier suivent l’ordre des définitions.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Show Heavenly Virtue choices in definition order without categories.': {zh:'天德选项按定义顺序显示，不分天干地支。',ja:'天徳の選択肢を分類せず定義順に表示します。',ru:'Варианты Небесной добродетели следуют порядку определения без категорий.',fr:'Les choix de la Vertu céleste suivent l’ordre de la définition sans catégories.'}
+});
