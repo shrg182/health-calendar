@@ -47,7 +47,7 @@ function fourPillarMatches(birth ,xun='',collect) {
  if(targetsFor('yinyang').includes(birth.day))result.push({id:'yinyang',source:'day',target:birth.day,scope:'day'})
  return result
 }
-window.DaymarkFourPillars={stems,branches,birthScopes,xunNames,reviewedIds,matches:fourPillarMatches,derive(birth,xun){const rows=[];fourPillarMatches(birth,xun,rows);return rows;}};
+window.DaymarkFourPillars={stems,branches,yangrenTargets:stemTables.yangren,birthScopes,xunNames,reviewedIds,matches:fourPillarMatches,derive(birth,xun){const rows=[];fourPillarMatches(birth,xun,rows);return rows;}};
 })();
 (() => {
  const api=window.DaymarkFourPillars;
@@ -60,4 +60,21 @@ window.DaymarkFourPillars={stems,branches,birthScopes,xunNames,reviewedIds,match
  return {birth,xun:raw.xun};
  };
  api.blank=()=>({birth:{year:'',month:'',day:'',hour:''},xun:''});
+})();
+
+// Natal and temporal counts for one day-stem Sheep Blade relationship.
+(() => {
+ const api=window.DaymarkFourPillars;
+ api.yangrenCounts=(birth,temporal={},relationshipStem)=>{
+  const dayStem=birth?.day?.[0],source=relationshipStem||dayStem,index=api.stems.indexOf(source),target=index<0?null:api.yangrenTargets[index];
+  const complete=pillar=>typeof pillar==='string'&&api.stems.includes(pillar[0])&&api.branches.includes(pillar[1]);
+  const natalMissing=api.birthScopes.filter(scope=>!complete(birth?.[scope]));
+  const temporalMissing=api.birthScopes.filter(scope=>!complete(temporal[scope]));
+  const base={source:source||null,target,natalMissing,temporalMissing,natalMatches:[],temporalMatches:[]};
+  if(!api.stems.includes(dayStem)||index<0)return {...base,status:'not-evaluated',natal:null,temporal:null,total:null};
+  if(dayStem!==source)return {...base,status:'inactive',natal:0,temporal:0,total:0};
+  const natalMatches=api.birthScopes.filter(scope=>birth?.[scope]?.[1]===target).map(scope=>({scope,pillar:birth[scope]}));
+  const temporalMatches=api.birthScopes.filter(scope=>temporal[scope]?.[1]===target).map(scope=>({scope,pillar:temporal[scope]}));
+  return {...base,status:'evaluated',natalMatches,temporalMatches,natal:natalMatches.length,temporal:temporalMatches.length,total:natalMatches.length+temporalMatches.length};
+ };
 })();

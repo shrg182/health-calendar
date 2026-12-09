@@ -102,7 +102,7 @@
       rowChoices(id,rule);
       picker.updateEnabled();
     }
-    window.DaymarkFourPillars.setProfile(settings._fourPillars);
+    window.DaymarkFourPillars.setProfile(settings._fourPillars);updateYangrenChoice();
     render();renderPeriod();importVisibility();
   }
   function setAccount(user) {
@@ -162,29 +162,54 @@
       window.dispatchEvent(new Event('daymark:shensha-save'));
     } catch {setText('#shensha-status','Could not save Shensha selections. Try again.');}
   });
-  // All values are manually chosen daily matching targets, not birth-chart anchors.
+  function calculatedYangren(){return Boolean(settings._fourPillars&&Object.values(settings._fourPillars.birth).some(Boolean));}
+  function yangrenFor(context,hour){return calculatedYangren()?window.DaymarkFourPillars.yangrenCounts(settings._fourPillars.birth,{year:context.year.pillar,month:context.month.pillar,day:context.day.pillar,hour:hour.pillar}):null;}
+  function yangrenText(result){
+    if(result.status==='not-evaluated')return t('Sheep Blade: enter the natal day stem to calculate.');
+    const partial=result.natalMissing.length||result.temporalMissing.length;
+    return `${t('Sheep Blade')} · ${t('Natal count')} ${result.natal} + ${t('Temporal count')} ${result.temporal} = ${t('Combined count')} ${partial?t('at least')+' ':''}${result.total}`;
+  }
+  function appendYangren(root,result){
+    if(!result||!settings.yangren.enabled)return;
+    const section=document.createElement('section');section.className='yangren-counts';section.setAttribute('aria-label',t('Sheep Blade natal and temporal counts'));
+    if(result.status==='not-evaluated'){section.textContent=yangrenText(result);root.append(section);return;}
+    section.dataset.natal=result.natal;section.dataset.temporal=result.temporal;section.dataset.total=result.total;section.dataset.target=result.target;
+    const title=document.createElement('strong');title.textContent=yangrenText(result);section.append(title);
+    const basis=document.createElement('p');basis.textContent=`${t('Natal day stem')} ${result.source} → ${result.target} · ${$('#yangren-time').value}`;section.append(basis);
+    const labels={year:'Year pillar',month:'Month pillar',day:'Day pillar',hour:'Hour pillar'};
+    for(const [name,rows] of [['Natal count',result.natalMatches],['Temporal count',result.temporalMatches]]){
+      const line=document.createElement('p');line.textContent=t(name)+': '+(rows.length?rows.map(row=>`${t(labels[row.scope])} ${row.pillar}`).join(' · '):'0');section.append(line);
+    }
+    if(result.natalMissing.length){const partial=document.createElement('p');partial.textContent=t('Natal pillars are incomplete. Counts include known matches only; the missing hour is not inferred.');section.append(partial);}
+    const note=document.createElement('p');note.className='detail-note';note.textContent=t('Matching counts only; effect weights and event probabilities are not assigned.');section.append(note);root.append(section);
+  }
+  // Legacy targets remain available when no natal inputs have been entered.
   function matches(pillar) {
     return items.filter(([id]) => {
       const rule = settings[id];
+      if(id==='yangren'&&calculatedYangren()){const api=window.DaymarkFourPillars,index=api.stems.indexOf(settings._fourPillars.birth.day?.[0]);return rule.enabled&&index>=0&&pillar[1]===api.yangrenTargets[index];}
       return rule.enabled && rule.targets.some(value => [pillar[0],pillar[1],pillar].includes(value));
     });
   }
-  function appendMatches(container,pillar,found,counts={}) {
+  function appendMatches(container,pillar,found,counts={},yangren=null) {
     for (const [id,label,kind] of found) {
       const badge = document.createElement('span');
+      const derived=id==='yangren'&&yangren?.status==='evaluated';
       const isVoid=id==='kongwang';
       badge.className = `shensha-badge ${isVoid ? 'kongwang' : kind}${kind === 'custom' ? ' important' : ''}`;
       if(kind==='custom'&&settings[id].effect)badge.classList.add('effect-'+settings[id].effect);
-      if(settings[id].origin){badge.dataset.origin=settings[id].origin;badge.classList.add('origin-'+settings[id].origin);}
-      const count=counts[id]||1;
+      if(!derived&&settings[id].origin){badge.dataset.origin=settings[id].origin;badge.classList.add('origin-'+settings[id].origin);}
+      const count=derived?yangren.total:counts[id]||1;
       badge.dataset.shensha = id;badge.dataset.count=String(count);
       badge.classList.toggle('intense',count>3 && !isVoid && kind!=='custom');
       const rule = settings[id];
       const value = rule.targets.filter(value => [pillar[0],pillar[1],pillar].includes(value)).join('、');
       const title=itemNames[id] ? t(itemNames[id]) : label;
       badge.textContent = `${kind === 'custom' ? value : title + (count>1 ? ' ' : '') + (count>1 ? (kind === 'shen' ? '+' : '-').repeat(count) : '')}`;
+      if(derived){badge.textContent=yangrenText(yangren);badge.dataset.natal=yangren.natal;badge.dataset.temporal=yangren.temporal;badge.dataset.total=yangren.total;badge.title=badge.textContent;}
       if(kind !== 'custom')badge.setAttribute('aria-label',`${title} · ${(kind==='shen'?'+':'-').repeat(count)} · ${t(names[kind])}`);
-      if(settings[id].origin==='ming'||settings[id].origin==='yun'){const origin=document.createElement('small');origin.textContent=settings[id].origin==='ming'?' · 命':' · 运';badge.append(origin);}
+      if(derived)badge.setAttribute('aria-label',badge.textContent);
+      if(!derived&&(settings[id].origin==='ming'||settings[id].origin==='yun')){const origin=document.createElement('small');origin.textContent=settings[id].origin==='ming'?' · 命':' · 运';badge.append(origin);}
       container.append(badge);
     }
   }
@@ -251,29 +276,34 @@
     } catch {setText('#shensha-zone-status','Time zone applies for this session only.');}
     render();renderPeriod();
   });
+  $('#yangren-time').addEventListener('change',()=>{if(!$('#yangren-time').value)$('#yangren-time').value='12:00';renderPeriod();});
   function encounterData(date) {
     const context=calendar.contextForDate(date);
     const groups=Object.fromEntries(['year','month','day'].map(scope=>[scope,{...context[scope],found:matches(context[scope].pillar)}]));
     const counts=Object.fromEntries(items.map(([id])=>[id,['year','month','day'].filter(scope=>groups[scope].found.some(([foundId])=>foundId===id)).length]));
     for(const group of Object.values(groups))group.counts=counts;
     const repeated=new Set(items.filter(([id])=>counts[id]>=2).map(([id])=>id));
-    const hours=context.hours.map(slot=>({...slot,found:matches(slot.pillar).filter(([id])=>repeated.has(id)),counts:Object.fromEntries(items.map(([id])=>[id,counts[id]+1]))}));
-    return {groups,hours};
+    const hours=context.hours.map(slot=>({...slot,found:matches(slot.pillar).filter(([id])=>id==='yangren'&&calculatedYangren()||repeated.has(id)),counts:Object.fromEntries(items.map(([id])=>[id,counts[id]+1])),yangren:yangrenFor(context,slot)}));
+    const [h,m]=$('#yangren-time').value.split(':').map(Number),minute=h*60+m;
+    const selected=context.hours.find(slot=>slot.startMinute<=minute&&slot.endMinute>minute)||context.hours[0];
+    const yangren=yangrenFor(context,selected);
+    return {groups,hours,yangren};
   }
   function appendCalendarCell(cell,date) {
     if(!calendar || !items.some(([id])=>settings[id].enabled))return;
     const data=encounterData(date);
-    const found=items.filter(([id])=>Object.values(data.groups).some(group=>group.found.some(([matchId])=>matchId===id)));
+    const found=items.filter(([id])=>(id==='yangren'&&settings.yangren.enabled&&data.yangren?.total>0)||Object.values(data.groups).some(group=>group.found.some(([matchId])=>matchId===id)));
     if(!found.length)return;
     const list=document.createElement('div');list.className='calendar-shensha';
     const descriptions=[];
     for(const item of found) {
       const group=Object.values(data.groups).find(group=>group.found.some(([id])=>id===item[0]));
-      const holder=document.createElement('div');appendMatches(holder,group.pillar,[item],group.counts);
+      const holder=document.createElement('div');appendMatches(holder,group?.pillar||data.groups.day.pillar,[item],group?.counts||{},data.yangren);
       const badge=holder.firstElementChild;descriptions.push(badge.textContent);
       if(list.children.length<2) {
         const name=document.createElement('span');name.className='calendar-shensha-name';
         name.textContent=item[2]==='custom' ? badge.textContent : (itemNames[item[0]] ? t(itemNames[item[0]]) : item[1]);
+        if(item[0]==='yangren'&&data.yangren){list.append(badge);continue;}
         const strength=document.createElement('span');strength.className='calendar-shensha-strength';
         strength.textContent=item[2]==='custom' || group.counts[item[0]]<2 ? '' : (item[2]==='shen'?'+':'-').repeat(group.counts[item[0]]);
         badge.title=badge.textContent;badge.replaceChildren(name,strength);list.append(badge);
@@ -288,10 +318,10 @@
     const list=document.createElement('div');list.className='week-shensha shensha-matches';
     const hasTargets=items.some(([id])=>settings[id].enabled);
     const data=encounterData(date);
-    const found=items.filter(([id])=>Object.values(data.groups).some(group=>group.found.some(([matchId])=>matchId===id)));
+    const found=items.filter(([id])=>(id==='yangren'&&settings.yangren.enabled&&data.yangren?.total>0)||Object.values(data.groups).some(group=>group.found.some(([matchId])=>matchId===id)));
     for(const item of found) {
       const group=Object.values(data.groups).find(group=>group.found.some(([id])=>id===item[0]));
-      appendMatches(list,group.pillar,[item],group.counts);
+      appendMatches(list,group?.pillar||data.groups.day.pillar,[item],group?.counts||{},data.yangren);
     }
     if(!found.length) {
       const empty=document.createElement('span');empty.className='shensha-no-encounters';
@@ -326,7 +356,7 @@
       row.dataset.start=timeText(slot.startMinute);row.dataset.end=timeText(slot.endMinute);row.dataset.pillar=slot.pillar;
       const heading=document.createElement('h4');heading.textContent=`${timeText(slot.startMinute)}–${timeText(slot.endMinute)} · ${slot.pillar}`;
       const badges=document.createElement('div');badges.className='shensha-matches';
-      appendMatches(badges,slot.pillar,slot.found,slot.counts);row.append(heading,badges);details.append(row);
+      appendMatches(badges,slot.pillar,slot.found,slot.counts,slot.yangren);row.append(heading,badges);details.append(row);
     }
     root.append(details);
   }
@@ -348,6 +378,7 @@
     if(!calendar)return;
     calendar.updateLogo?.();
     calendar.updateWeek?.();
+    $('#yangren-clock').hidden=!calculatedYangren()||!settings.yangren.enabled;
     const root=$('#shensha-period-results');root.hidden=!period;root.replaceChildren();
     $('#shensha-close').hidden=!period;$('#shensha-result-pages').hidden=true;
     const base=referenceDate;
@@ -367,7 +398,7 @@
     const formatter=dateFormatter(),rows=document.createElement('ol');rows.className=compact ? 'shensha-calendar-cells' : 'shensha-date-cards';
     for(let date=new Date(first);date<=last;date.setDate(date.getDate()+1)) {
       const data=encounterData(date);
-      const found=items.filter(([id])=>['year','month','day'].some(scope=>data.groups[scope].found.some(([matchId])=>matchId===id)));
+      const found=items.filter(([id])=>(id==='yangren'&&settings.yangren.enabled&&data.yangren?.total>0)||['year','month','day'].some(scope=>data.groups[scope].found.some(([matchId])=>matchId===id)));
       const row=document.createElement('li');row.className=compact ? 'shensha-encounter-cell' : 'shensha-date-card';row.dataset.date=dateKey(date);
       const link=document.createElement('a');link.href=`#day=${dateKey(date)}`;link.className='shensha-result-date';
       const info=calendar.dateInfo(date);
@@ -385,15 +416,15 @@
       if(compact) {
         row.setAttribute('aria-label',link.textContent);
         appendCalendarCell(row,date);
-        rows.append(row);continue;
+        appendYangren(row,data.yangren);rows.append(row);continue;
       }
       const badges=document.createElement('div');badges.className='shensha-matches';
       // One badge per item; a representative matching pillar supplies custom target text.
       for(const item of found) {
         const group=Object.values(data.groups).find(group=>group.found.some(([id])=>id===item[0]));
-        appendMatches(badges,group.pillar,[item],group.counts);
+        appendMatches(badges,group?.pillar||data.groups.day.pillar,[item],group?.counts||{},data.yangren);
       }
-      row.append(badges);
+      row.append(badges);appendYangren(row,data.yangren);
       appendHours(row,data);rows.append(row);
     }
     root.append(rows);
@@ -419,6 +450,14 @@
   function render() {
     for (const selector of ['#shensha-zone-summary','#shensha-zone-current'])
       setText(selector,'Shensha time zone: {zone}. Hour slots use this zone’s clock time.',{zone:activeZone()});
+  }
+  function updateYangrenChoice(){
+    const row=document.querySelector('#shensha-yangren')?.closest('.shensha-row');if(!row)return;
+    const calculated=calculatedYangren(),result=calculated?window.DaymarkFourPillars.yangrenCounts(settings._fourPillars.birth):null;
+    row.querySelector('.shensha-manual-choices').hidden=calculated;
+    row.querySelector('.shensha-picker').hidden=calculated;
+    let note=row.querySelector('.yangren-rule-note');if(!note){note=document.createElement('p');note.className='yangren-rule-note';row.append(note);}
+    note.hidden=!calculated;note.textContent=result?.status==='evaluated'?`${t('Natal day stem')} ${result.source} → ${result.target} · ${t('Natal count')} ${result.natal}${result.natalMissing.length?' · '+t('incomplete'):''} · ${t('Temporal counts appear in the calendar.')}`:t('Sheep Blade: enter the natal day stem to calculate.');
   }
   function rowChoices(id,rule){
     document.querySelectorAll(`[data-origin-for="${id}"]`).forEach(input=>input.checked=input.value===(rule.origin||'unclassified'));
@@ -503,13 +542,19 @@
     for(const [id,targets] of grouped){const picker=pickers.get(id);picker.selected.clear();for(const target of targets){if(allowedFor(id).includes(target))picker.selected.add(target);}$('#shensha-'+id).checked=picker.selected.size>0;picker.options.forEach((option,value)=>option.checked=picker.selected.has(value));picker.updateEnabled();}
     markDirty();
   }});
-  window.DaymarkFourPillars.setProfile(settings._fourPillars);
+  window.DaymarkFourPillars.setProfile(settings._fourPillars);updateYangrenChoice();
   $('#shensha-form').addEventListener('submit', event => {
     event.preventDefault();
     const draft = empty();
+    let inputProfile;try{inputProfile=window.DaymarkFourPillars.readProfile();}catch(error){$('#shensha-status').textContent=error.message;return;}
     for (const [id,label] of items) {
       const enabled = $(`#shensha-${id}`).checked;
-      const targets = [...pickers.get(id).selected];
+      let targets = [...pickers.get(id).selected];
+      if(id==='yangren'&&Object.values(inputProfile.birth).some(Boolean)){
+        const api=window.DaymarkFourPillars,index=api.stems.indexOf(inputProfile.birth.day?.[0]);
+        if(enabled&&index<0){$('#shensha-status').textContent=t('Enter the natal day stem before enabling calculated Sheep Blade.');return;}
+        if(index>=0)targets=[api.yangrenTargets[index]];
+      }
       if (enabled && !targets.length) {
         setText('#shensha-status','Choose at least one target for {name}.',{name:itemName(id,label)});
         pickers.get(id).summary.focus(); return;
@@ -519,8 +564,8 @@
       const effect=document.querySelector(`[data-effect-for="${id}"]:checked`)?.value;
       if(origin)draft[id].origin=origin;if(effect)draft[id].effect=effect;
     }
-    try{draft._fourPillars=window.DaymarkFourPillars.readProfile();}catch(error){$('#shensha-status').textContent=error.message;return;}
-    settings = validate(draft);dirty=false;
+    draft._fourPillars=inputProfile;
+    settings = validate(draft);dirty=false;updateYangrenChoice();
     if(accountId)pending=true;
     try {
       saveCache();
@@ -528,7 +573,7 @@
     } catch {
       setText('#shensha-status',accountId ? 'Could not save Shensha selections. Try again.' : 'Matching settings apply for this session only; browser storage is unavailable.');
     }
-    render(); renderPeriod();importVisibility();
+    updateYangrenChoice();render(); renderPeriod();importVisibility();
     if(accountId)window.dispatchEvent(new Event('daymark:shensha-save'));
   });
   window.addEventListener('daymark:language',()=>{
@@ -537,10 +582,11 @@
       picker.summary.setAttribute('aria-label',itemName(id,label) + ' · ' + t('Matching targets'));
       picker.updateEnabled();
     }
-    render();renderPeriod();
+    updateYangrenChoice();render();renderPeriod();
   });
   window.DaymarkShensha = {
     setAccount, sync:syncSelections, appendWeekCell,
+    countsForDate(date){return encounterData(date).yangren;},
     get timeZone() {return activeZone();},
     get pending() {return Boolean(accountId && pending);},
     get dirty() {return dirty;},
@@ -550,7 +596,7 @@
     leading(date) {
       if(!calendar)return null;
       const data=encounterData(date);
-      const item=items.find(([id,,kind])=>kind!=='custom' && Object.values(data.groups).some(group=>group.found.some(([matchId])=>matchId===id)));
+      const item=items.find(([id,,kind])=>kind!=='custom' && ((id==='yangren'&&settings.yangren.enabled&&data.yangren?.total>0)||Object.values(data.groups).some(group=>group.found.some(([matchId])=>matchId===id))));
       return item ? {kind:item[0]==='kongwang' ? 'kongwang' : item[2],name:t(itemNames[item[0]])} : null;
     },
     selectDay() {

@@ -2088,3 +2088,21 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Open each demo testing account in a new tab.': {zh:'在新标签页中打开每个示例测试账号。',ja:'各デモテストアカウントを新しいタブで開きます。',ru:'Каждый тестовый демопрофиль открывается в новой вкладке.',fr:'Chaque profil de test s’ouvre dans un nouvel onglet.'},
  'Opens in a new tab': {zh:'在新标签页中打开',ja:'新しいタブで開きます',ru:'Открывается в новой вкладке',fr:'S’ouvre dans un nouvel onglet'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Count natal and temporal Sheep Blade matches separately.': {zh:'分别计算羊刃的命与运，并显示合计。',ja:'羊刃の命と運の一致数を別々に数えます。',ru:'Натальные и временные совпадения «Овечьего клинка» считаются отдельно.',fr:'Comptez séparément les correspondances natales et temporelles de la Lame du Mouton.'},
+ 'Natal count': {zh:'命',ja:'命',ru:'Натальные',fr:'Natal'},
+ 'Temporal count': {zh:'运',ja:'運',ru:'Временные',fr:'Temporel'},
+ 'Combined count': {zh:'合计',ja:'合計',ru:'Всего',fr:'Total'},
+ 'at least': {zh:'至少',ja:'少なくとも',ru:'не менее',fr:'au moins'},
+ 'incomplete': {zh:'未完整输入',ja:'未入力あり',ru:'неполные данные',fr:'incomplet'},
+ 'Natal day stem': {zh:'原局日干',ja:'命式の日干',ru:'Натальный ствол дня',fr:'Tronc du jour natal'},
+ 'Sheep Blade time': {zh:'羊刃时点',ja:'羊刃の時刻',ru:'Время для «Овечьего клинка»',fr:'Heure de la Lame du Mouton'},
+ 'Sheep Blade natal and temporal counts': {zh:'羊刃命运计数',ja:'羊刃の命と運の集計',ru:'Натальные и временные совпадения «Овечьего клинка»',fr:'Comptes natals et temporels de la Lame du Mouton'},
+ 'Sheep Blade: enter the natal day stem to calculate.': {zh:'羊刃：请输入原局日干后再计算。',ja:'羊刃：計算するには命式の日干を入力してください。',ru:'Овечий клинок: для расчёта введите натальный ствол дня.',fr:'Lame du Mouton : saisissez le tronc du jour natal pour calculer.'},
+ 'Natal pillars are incomplete. Counts include known matches only; the missing hour is not inferred.': {zh:'原局四柱未完整输入，计数仅包含已知命中；不推测未知时柱。',ja:'命式の入力が不完全です。既知の一致だけを数え、不明な時柱は推測しません。',ru:'Натальные столпы введены не полностью. Учитываются известные совпадения; неизвестный час не подставляется.',fr:'Les piliers natals sont incomplets. Seules les correspondances connues sont comptées ; l’heure manquante n’est pas déduite.'},
+ 'Matching counts only; effect weights and event probabilities are not assigned.': {zh:'仅统计匹配次数；尚未赋予效力权重或事件概率。',ja:'一致数のみを表示します。効果の重みや出来事の確率は設定していません。',ru:'Это только число совпадений; веса эффектов и вероятности событий не назначены.',fr:'Il s’agit uniquement de comptes de correspondances ; aucun poids d’effet ni aucune probabilité d’événement n’est attribué.'},
+ 'Temporal counts appear in the calendar.': {zh:'运的计数在日历中显示。',ja:'運の集計はカレンダーに表示されます。',ru:'Временные совпадения показаны в календаре.',fr:'Les comptes temporels apparaissent dans le calendrier.'},
+ 'Enter the natal day stem before enabling calculated Sheep Blade.': {zh:'请先输入原局日干，再启用按四柱计算的羊刃。',ja:'命式から羊刃を計算する前に日干を入力してください。',ru:'Введите натальный ствол дня перед включением расчёта «Овечьего клинка».',fr:'Saisissez le tronc du jour natal avant d’activer le calcul de la Lame du Mouton.'},
+ 'Saved natal pillars determine the Sheep Blade relationship. Each matching natal or temporal branch counts once. The hour encounter does not require repeated year, month, or day matches.': {zh:'羊刃关系由已保存的原局日干确定。每个命中的原局地支或时流地支各计一次。时柱命中不要求年、月、日柱已有重复命中。',ja:'保存した命式の日干で羊刃の関係を決めます。命式と時流の各一致支を一回ずつ数えます。時柱の一致に年・月・日の重複一致は不要です。',ru:'Связь определяется сохранённым натальным стволом дня. Каждая совпавшая натальная или временная ветвь считается один раз. Совпадение часа не требует повторов в году, месяце или дне.',fr:'La relation est déterminée par le tronc du jour natal enregistré. Chaque branche natale ou temporelle correspondante compte une fois. Une correspondance horaire ne nécessite pas de répétition dans l’année, le mois ou le jour.'}
+});

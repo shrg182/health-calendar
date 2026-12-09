@@ -10,6 +10,7 @@
   const list=el('ul');
   for(const id of api.reviewedIds){const row=el('li');row.dataset.rule=id;row.append(el('strong',bridge.name(id)+'：'));
    const hits=matches.filter(hit=>hit.id===id);
+   if(id==='yangren'){const count=api.yangrenCounts(profile.birth);if(count.status==='evaluated')row.append(el('span',`命 ${count.natal}${count.natalMissing.length?'（已知柱计数，可能不完整）':''} · ${count.source} → ${count.target}；`));}
    if(!hits.length)row.append(el('span','已输入信息中未见命中'));
    else{const reasons=el('ul');for(const hit of hits)reasons.append(el('li',`${labels[hit.source]}起查 → ${hit.target} → ${labels[hit.scope]}柱 ${profile.birth[hit.scope]}`));row.append(reasons);}list.append(row);
   }

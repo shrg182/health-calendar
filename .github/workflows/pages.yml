@@ -29,6 +29,7 @@ jobs:
           node --check backup-archives.js
           node tests/backup-archives.cjs
           node tests/four-pillars.cjs
+          node tests/yangren-counts.cjs
           node --check i18n.js
           node --check translations.js
           node --check notes.js

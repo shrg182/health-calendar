@@ -416,3 +416,9 @@ html:not([lang^="zh"]) .pillar-value { font-size:20px }
 #archive-list { padding-left:1.2rem; overflow-wrap:anywhere; }
 #archive-list li { margin:.75rem 0; }
 #archive-list button { margin:.4rem 0; }
+
+.yangren-counts { margin:.6rem 0; padding:.6rem; border:1px solid var(--line); border-radius:8px; overflow-wrap:anywhere; }
+.yangren-counts p { margin:.3rem 0; }
+.yangren-rule-note { margin:.3rem 0; overflow-wrap:anywhere; }
+#yangren-clock input { max-width:100%; }
+.calendar-shensha .shensha-badge[data-natal] { white-space:normal; overflow-wrap:anywhere; }
