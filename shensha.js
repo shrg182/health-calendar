@@ -454,10 +454,16 @@
   function updateYangrenChoice(){
     const row=document.querySelector('#shensha-yangren')?.closest('.shensha-row');if(!row)return;
     const calculated=calculatedYangren(),result=calculated?window.DaymarkFourPillars.yangrenCounts(settings._fourPillars.birth):null;
-    row.querySelector('.shensha-manual-choices').hidden=calculated;
+    row.querySelector('.shensha-manual-choices').hidden=false;
+    row.querySelectorAll('[data-origin-for]').forEach(input=>{
+      input.disabled=calculated;
+      input.checked=input.value===(calculated?result.classification:settings.yangren.origin);
+      input.title=calculated?t('Calculated from the saved natal pillars.'):'';
+    });
     row.querySelector('.shensha-picker').hidden=calculated;
     let note=row.querySelector('.yangren-rule-note');if(!note){note=document.createElement('p');note.className='yangren-rule-note';row.append(note);}
     note.hidden=!calculated;note.textContent=result?.status==='evaluated'?`${t('Natal day stem')} ${result.source} → ${result.target} · ${t('Natal count')} ${result.natal}${result.natalMissing.length?' · '+t('incomplete'):''} · ${t('Temporal counts appear in the calendar.')}`:t('Sheep Blade: enter the natal day stem to calculate.');
+    if(calculated){const explanation=result.classification==='ming'?'命: a natal match is present.':result.classification==='yun'?'运: the day-stem relationship is present, with no natal target match; temporal encounters can activate it.':'Natal information is incomplete; 命 or 运 cannot yet be selected conclusively.';note.append(document.createTextNode(' '+t(explanation)));}
   }
   function rowChoices(id,rule){
     document.querySelectorAll(`[data-origin-for="${id}"]`).forEach(input=>input.checked=input.value===(rule.origin||'unclassified'));
@@ -563,6 +569,10 @@
       const origin=document.querySelector(`[data-origin-for="${id}"]:checked`)?.value;
       const effect=document.querySelector(`[data-effect-for="${id}"]:checked`)?.value;
       if(origin)draft[id].origin=origin;if(effect)draft[id].effect=effect;
+      if(id==='yangren'&&Object.values(inputProfile.birth).some(Boolean)){
+        const classification=window.DaymarkFourPillars.yangrenCounts(inputProfile.birth).classification;
+        draft[id].origin=classification==='ming'||classification==='yun'?classification:'unclassified';
+      }
     }
     draft._fourPillars=inputProfile;
     settings = validate(draft);dirty=false;updateYangrenChoice();

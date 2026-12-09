@@ -21,7 +21,16 @@ const {chromium}=require(process.env.PLAYWRIGHT_PATH||'playwright'),assert=requi
  // Save real editor input, recompute targets from the day stem, and preserve legacy data in backups.
  const context=await browser.newContext({locale:'en-US',serviceWorkers:'block'}),page=await context.newPage();await page.goto(base+'?demo=01#settings-shensha');
  for(const scope of ['year','month','day','hour']){await page.locator(`#pillar-${scope}-stem`).selectOption(scope==='day'?'甲':'乙');await page.locator(`#pillar-${scope}-branch`).selectOption('卯');}
- await page.locator('#shensha-form button[type=submit]').click();await page.reload();assert.match(await page.locator('.yangren-rule-note').innerText(),/4/);assert(await page.locator('#shensha-yangren').locator('..').locator('..').locator('.shensha-manual-choices').isHidden());
+ await page.locator('#shensha-form button[type=submit]').click();await page.reload();assert.match(await page.locator('.yangren-rule-note').innerText(),/4/);assert(await page.locator('[data-origin-for=yangren][value=ming]').isChecked());assert(await page.locator('[data-origin-for=yangren][value=ming]').isDisabled());
  const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem(window.DaymarkDemo.key('daymark.shensha.v1'))));assert.deepEqual(saved.yangren.targets,['卯']);assert.equal(saved._fourPillars.birth.hour,'乙卯');await context.close();
+ const labels=await browser.newContext({locale:'en-US',serviceWorkers:'block'}),settingsPage=await labels.newPage();
+ await labels.addInitScript(()=>localStorage.setItem('daymark.shensha.v1:demo-05',JSON.stringify({yangren:{enabled:true,targets:['酉'],origin:'ming'},_fourPillars:{birth:{year:'甲子',month:'乙丑',day:'庚午',hour:'丁未'},xun:'甲子'}})));
+ await settingsPage.goto(base+'?demo=05#settings-shensha');
+ const ming=settingsPage.locator('[data-origin-for=yangren][value=ming]'),yun=settingsPage.locator('[data-origin-for=yangren][value=yun]');
+ assert(await yun.isChecked());assert.equal(await ming.isChecked(),false);assert(await yun.isDisabled());assert.match(await settingsPage.locator('.yangren-rule-note').innerText(),/庚 → 酉/);
+ await settingsPage.locator('#shensha-form button[type=submit]').click();const classified=await settingsPage.evaluate(()=>JSON.parse(localStorage.getItem(window.DaymarkDemo.key('daymark.shensha.v1'))));assert.equal(classified.yangren.origin,'yun');
+ await settingsPage.locator('#pillar-year-branch').selectOption('酉');await settingsPage.locator('#shensha-form button[type=submit]').click();assert(await ming.isChecked());assert.equal(await yun.isChecked(),false);
+ await settingsPage.locator('#pillar-year-branch').selectOption('子');await settingsPage.locator('#pillar-hour-stem').selectOption('');await settingsPage.locator('#pillar-hour-branch').selectOption('');await settingsPage.locator('#shensha-form button[type=submit]').click();assert.equal(await ming.isChecked(),false);assert.equal(await yun.isChecked(),false);assert.match(await settingsPage.locator('.yangren-rule-note').innerText(),/incomplete/);
+ await labels.close();
  console.log('Passed: rendered 羊刃 cases 1–3, hour-only encounters, 4+4=8, clock changes, missing-hour lower bounds, both result views, anchor gating despite a manual 卯 target, saved editor inputs and mobile layout.');
 }finally{await browser.close();}})().catch(error=>{console.error(error);process.exitCode=1;});

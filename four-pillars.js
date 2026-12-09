@@ -71,10 +71,10 @@ window.DaymarkFourPillars={stems,branches,yangrenTargets:stemTables.yangren,birt
   const natalMissing=api.birthScopes.filter(scope=>!complete(birth?.[scope]));
   const temporalMissing=api.birthScopes.filter(scope=>!complete(temporal[scope]));
   const base={source:source||null,target,natalMissing,temporalMissing,natalMatches:[],temporalMatches:[]};
-  if(!api.stems.includes(dayStem)||index<0)return {...base,status:'not-evaluated',natal:null,temporal:null,total:null};
-  if(dayStem!==source)return {...base,status:'inactive',natal:0,temporal:0,total:0};
+  if(!api.stems.includes(dayStem)||index<0)return {...base,status:'not-evaluated',classification:'uncertain',natal:null,temporal:null,total:null};
+  if(dayStem!==source)return {...base,status:'inactive',classification:'inapplicable',natal:0,temporal:0,total:0};
   const natalMatches=api.birthScopes.filter(scope=>birth?.[scope]?.[1]===target).map(scope=>({scope,pillar:birth[scope]}));
   const temporalMatches=api.birthScopes.filter(scope=>temporal[scope]?.[1]===target).map(scope=>({scope,pillar:temporal[scope]}));
-  return {...base,status:'evaluated',natalMatches,temporalMatches,natal:natalMatches.length,temporal:temporalMatches.length,total:natalMatches.length+temporalMatches.length};
+  return {...base,status:'evaluated',classification:natalMatches.length?'ming':natalMissing.length?'uncertain':'yun',natalMatches,temporalMatches,natal:natalMatches.length,temporal:temporalMatches.length,total:natalMatches.length+temporalMatches.length};
  };
 })();
