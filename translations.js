@@ -2161,3 +2161,7 @@ Object.assign(window.DAYMARK_TRANSLATIONS, {
 Object.assign(window.DAYMARK_TRANSLATIONS, {
  'Remove stem and branch subtitles from Shensha item choices.': {zh:'移除神煞项目选择中的天干和地支副标题。',ja:'神煞の項目選択から天干と地支の小見出しを削除しました。',ru:'Подзаголовки небесных стволов и земных ветвей убраны из выбора элементов шэньша.',fr:'Les sous-titres des troncs célestes et des branches terrestres sont retirés du choix des éléments Shensha.'}
 });
+
+Object.assign(window.DAYMARK_TRANSLATIONS, {
+ 'Limit Shensha item choices to their defined matching elements.': {zh:'神煞项目仅提供其定义中的匹配干支。',ja:'神煞の選択肢を定義された一致要素に限定しました。',ru:'Выбор элементов шэньша ограничен значениями из их правил.',fr:'Les choix Shensha sont limités aux éléments définis par leurs règles.'}
+});
